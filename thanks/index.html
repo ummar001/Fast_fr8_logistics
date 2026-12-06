@@ -14,7 +14,7 @@
     document.querySelectorAll('a[href^="tel:"]').forEach(function(el) {
       el.addEventListener('click', function() {
         gtag('event', 'phone_click', {
-          event_category: 'Contact',
+          phone_number: el.getAttribute('href').replace('tel:', ''), event_category: 'Contact',
           event_label: 'Call Button'
         });
       });
@@ -92,11 +92,11 @@
       
       <div class="thanks-buttons">
         <a href="/" class="thanks-btn">Back to home</a>
-        <a href="tel:07724528966" class="thanks-btn thanks-btn--ghost">Call us now</a>
+        <a href="tel:07564029283" class="thanks-btn thanks-btn--ghost">Call us now</a>
       </div>
       
       <div class="urgent-note">
-        ⚡ If this is urgent, <a href="tel:07724528966">call 07724 528966</a> immediately.<br>
+        ⚡ If this is urgent, call <a href="tel:07564029283">07564 029283</a> or <a href="tel:07724528966">07724 528966</a>.<br>
         Our 24/7 recovery team is ready.
       </div>
       

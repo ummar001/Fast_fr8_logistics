@@ -12,7 +12,7 @@
     document.addEventListener('DOMContentLoaded', function() {
       document.querySelectorAll('a[href^="tel:"]').forEach(function(el) {
         el.addEventListener('click', function() {
-          gtag('event', 'phone_click', { event_category: 'Contact', event_label: 'Call Button' });
+          gtag('event', 'phone_click', { phone_number: el.getAttribute('href').replace('tel:', ''), event_category: 'Contact', event_label: 'Call Button' });
         });
       });
       document.querySelectorAll('a[href*="wa.me"]').forEach(function(el) {
@@ -39,11 +39,11 @@
 
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Courier Services Oldham & Manchester | Fast FR8 Logistics</title>
-  <meta name="description" content="Fast FR8 provides reliable same-day and urgent courier services across Oldham, Manchester and Greater Manchester. Documents, keys, parts and time-critical parcels. Call 07564 029283.">
+  <title>Same-Day &amp; Emergency Courier Manchester | Fast FR8 Logistics</title>
+  <meta name="description" content="Same-day and emergency courier services from Manchester, UK-wide. B2B accounts, goods in transit cover, competitive rates. Call 07564 029283 or WhatsApp.">
   
-  <meta property="og:title" content="Courier Services Oldham & Manchester | Fast FR8 Logistics">
-  <meta property="og:description" content="Same-day and urgent courier services from Oldham across Greater Manchester. Fast, reliable and fully tracked.">
+  <meta property="og:title" content="Same-Day &amp; Emergency Courier Manchester | Fast FR8 Logistics">
+  <meta property="og:description" content="Same-day and emergency courier services from Manchester, UK-wide. Reliable, fully insured, with goods in transit cover.">
   <meta property="og:image" content="https://www.fastfr8.co.uk/img/picture7.jpg">
   <meta property="og:url" content="https://www.fastfr8.co.uk/services/courier-services.html">
   <meta property="og:type" content="website">
@@ -76,8 +76,9 @@
       "telephone": "+447564029283",
       "url": "https://www.fastfr8.co.uk/"
     },
-    "areaServed": ["Oldham", "Manchester", "Greater Manchester", "North West England"],
-    "description": "Same-day and urgent courier services for documents, keys, parts and time-critical parcels across Oldham, Manchester and Greater Manchester.",
+    "serviceType": "Same-day and emergency courier",
+    "areaServed": ["Oldham", "Manchester", "Greater Manchester", "North West England", "United Kingdom"],
+    "description": "Same-day and emergency courier services for businesses and individuals: documents, keys, parts and parcels. Based in Manchester with UK-wide coverage. Fully insured with goods in transit cover.",
     "offers": {
       "@type": "Offer",
       "availability": "https://schema.org/InStock"
@@ -122,18 +123,42 @@
       <section class="about">
         <div class="content">
 
-          <h2 class="section-title">Urgent Courier <span class="stroke">Services</span>
+          <h2 class="section-title">Same-Day &amp; Emergency <span class="stroke">Courier</span>
             <span class="section-title__square"></span>
           </h2>
 
           <p class="about__p">
-            Fast FR8 provides reliable same-day and urgent courier services across <strong>Oldham, Manchester and Greater Manchester</strong>. 
-            We specialise in time-critical deliveries where speed, communication and proof of delivery matter.
+            Fast FR8 is a reliable same-day and emergency courier based in <strong>Manchester</strong>, with <strong>UK-wide coverage</strong>.
+            When something has to move today, we collect it and take it directly to where it needs to be.
           </p>
 
           <p class="about__p">
-            Whether you need documents, keys, vehicle parts or small parcels moved quickly, we confirm collection and delivery details, agree timings, and keep you updated throughout.
+            Whether you need documents, keys, vehicle parts or small parcels moved, we confirm collection and delivery details, agree timings, and keep you updated throughout.
+            Every run is <strong>fully insured</strong> with <strong>goods in transit cover</strong>, at <strong>competitive rates</strong>.
           </p>
+
+          <div class="courier-trust">
+            <span>&#10003; Fast response</span>
+            <span>&#10003; Fully insured</span>
+            <span>&#10003; Goods in transit cover</span>
+            <span>&#10003; Competitive rates</span>
+            <span>&#10003; UK-wide coverage</span>
+          </div>
+
+          <h2 class="section-title">Who it&rsquo;s <span class="stroke">for</span>
+            <span class="section-title__square"></span>
+          </h2>
+
+          <div class="courier-who">
+            <div class="courier-who__card">
+              <h3>Businesses (B2B)</h3>
+              <p>Garages, dealers, solicitors, manufacturers, trade counters and fleet operators. One-off runs or regular scheduled collections, with trade accounts and competitive rates for repeat work.</p>
+            </div>
+            <div class="courier-who__card">
+              <h3>Emergency &amp; same-day</h3>
+              <p>Missed post, a part a job is waiting on, keys that need to be somewhere today, or signed documents with a deadline. Call or WhatsApp and we will get it moving.</p>
+            </div>
+          </div>
 
           <div class="work__item-img" style="height:50vh; margin: 40px 0;">
             <img src="../img/Picture2_2.jpg" alt="Fast FR8 courier handling documents and parcels" loading="lazy" />
@@ -151,29 +176,34 @@
             • One-off or regular scheduled runs
           </p>
 
-          <h2 class="section-title">How it <span class="stroke">works</span>
+          <h2 class="section-title">How to <span class="stroke">book</span>
             <span class="section-title__square"></span>
           </h2>
 
-          <p class="about__p">
-            1. Tell us the collection and delivery postcodes + item details<br>
-            2. We confirm the run, timing and price<br>
-            3. We collect, deliver and provide confirmation
-          </p>
+          <ol class="courier-steps">
+            <li><strong>Call or WhatsApp</strong> on <a href="tel:07564029283">07564 029283</a>, or use the quote form. For B2B accounts, email <a href="mailto:info@fastfr8.co.uk">info@fastfr8.co.uk</a>.</li>
+            <li><strong>Send the details:</strong> collection and delivery postcodes, what the item is (size and weight), and when it needs to arrive.</li>
+            <li><strong>We confirm</strong> the run, timing and a competitive price before we set off.</li>
+            <li><strong>We collect and deliver</strong>, and send you confirmation once it has been handed over.</li>
+          </ol>
 
           <h2 class="section-title">Areas we <span class="stroke">cover</span>
             <span class="section-title__square"></span>
           </h2>
 
           <p class="about__p">
-            Oldham • Manchester • Rochdale • Bury • Stockport • Bolton • Salford • Ashton-under-Lyne • Tameside and surrounding areas.
-            Nationwide courier options available on request.
+            Based in Manchester, covering Oldham • Manchester • Rochdale • Bury • Stockport • Bolton • Salford • Ashton-under-Lyne • Tameside and surrounding areas,
+            with <strong>UK-wide</strong> same-day courier runs on request.
           </p>
 
-          <div style="margin: 50px 0; display: flex; gap: 16px; flex-wrap: wrap;">
-            <a class="btn-cta" href="https://wa.me/447564029283?text=Hi%20Fast%20FR8%2C%20I%20need%20a%20courier" target="_blank" rel="noopener">WhatsApp Us</a>
-            <a class="btn-cta btn-cta--ghost" href="tel:07564029283">Call 07564 029283</a>
-            <a class="btn-cta btn-cta--ghost" href="../index.html#contact-form">Request a Quote</a>
+          <div class="courier-cta">
+            <h2 class="courier-cta__title">Need something moved today?</h2>
+            <div class="courier-cta__btns">
+              <a class="btn-cta" href="tel:07564029283">&#9990; Call 07564 029283</a>
+              <a class="btn-cta btn-cta--ghost" href="https://wa.me/447564029283?text=Hi%20Fast%20FR8%2C%20I%20need%20a%20courier" target="_blank" rel="noopener">WhatsApp Us</a>
+              <a class="btn-cta btn-cta--ghost" href="../index.html#contact-form">Request a Quote</a>
+            </div>
+            <p class="call-alt">Call <a href="tel:07564029283">07564 029283</a> or <a href="tel:07724528966">07724 528966</a></p>
           </div>
 
           <p class="about__p"><a href="../index.html">← Back to home</a></p>
@@ -198,7 +228,7 @@
 
       <div class="footer__meta">
         <p>© <script>document.write(new Date().getFullYear())</script> FAST FR8 Logistics Ltd. All rights reserved.</p>
-        <p>24/7 Recovery: <a href="tel:07564029283">07564 029283</a> · Email: <a href="mailto:info@fastfr8.co.uk">info@fastfr8.co.uk</a></p>
+        <p>24/7 Recovery: Call <a href="tel:07564029283">07564 029283</a> or <a href="tel:07724528966">07724 528966</a> · Email: <a href="mailto:info@fastfr8.co.uk">info@fastfr8.co.uk</a></p>
         <p class="footer__links">
           <a href="../legal/privacy.html">Privacy</a> ·
           <a href="../legal/cookies.html">Cookies</a> ·
@@ -213,5 +243,11 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
   <script src="../js/luxy.js"></script>
   <script src="../js/js.js"></script>
+
+  <!-- Mobile sticky Call / WhatsApp bar -->
+  <div class="svc-sticky-cta">
+    <a class="svc-sticky-cta__btn svc-sticky-cta__btn--call" href="tel:07564029283">&#9990; Call Now</a>
+    <a class="svc-sticky-cta__btn svc-sticky-cta__btn--wa" href="https://wa.me/447564029283?text=Hi%20Fast%20FR8%2C%20I%20need%20a%20courier" target="_blank" rel="noopener">&#9990; WhatsApp</a>
+  </div>
 </body>
 </html>

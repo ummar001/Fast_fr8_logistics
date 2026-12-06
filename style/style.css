@@ -1688,3 +1688,150 @@ html { scroll-behavior: smooth; } /* makes anchor jumps smooth */  /* [web:188] 
 .about-v2__reviews strong {
   color: #ffd54a;          /* your yellow */
 }
+
+
+/* ── Second phone number line under contact buttons (2026-12 v19 polish) ── */
+.call-alt {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #aaa;
+  margin: 14px 0 0;
+}
+.call-alt a {
+  color: #ffd54a;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.call-alt a:hover { text-decoration: underline; }
+
+/* ── Service pages: sticky Call / WhatsApp bar on mobile (mirrors homepage .sticky-cta) ── */
+.svc-sticky-cta {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 9998;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: #0a0a0a;
+  border-top: 1px solid #1a1a1a;
+  padding: 10px 16px;
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+.svc-sticky-cta__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px 10px;
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: transform 0.15s ease;
+}
+.svc-sticky-cta__btn:active { transform: scale(0.97); }
+.svc-sticky-cta__btn--call { background: #ffd54a; color: #000; }
+.svc-sticky-cta__btn--wa { background: #111; color: #fff; border: 1px solid #1a1a1a; }
+
+@media screen and (max-width: 768px) {
+  .svc-sticky-cta { display: grid; }
+  /* #luxy is position:fixed and sets the body height, so body padding never adds scroll room.
+     Reserve the bar's height inside the wrapper instead (also fixes the homepage bar). */
+  body:has(> .svc-sticky-cta) #luxy::after,
+  body:has(> .sticky-cta) #luxy::after { content: ''; display: block; height: 76px; }
+  body:has(> .svc-sticky-cta) .whatsapp-float,
+  body:has(> .svc-sticky-cta) .svc-wa-float { display: none !important; }
+}
+
+/* ── Courier page (2026-12 v19 polish) ── */
+.courier-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0 48px;
+}
+.courier-trust span {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffd54a;
+  background: rgba(255, 213, 74, 0.08);
+  border: 1px solid rgba(255, 213, 74, 0.25);
+  border-radius: 20px;
+  padding: 6px 14px;
+}
+.courier-who {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0 40px;
+}
+.courier-who__card {
+  background: #111;
+  border: 1px solid #1a1a1a;
+  border-left: 3px solid #ffd54a;
+  border-radius: 8px;
+  padding: 20px;
+}
+.courier-who__card h3 {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 16px;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0 0 8px;
+}
+.courier-who__card p {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #bbb;
+  margin: 0;
+}
+.courier-steps {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: #ddd;
+  padding-left: 22px;
+  margin: 24px 0 40px;
+}
+.courier-steps li { margin-bottom: 10px; font-family: 'Inter', sans-serif; font-weight: 400; text-transform: none; letter-spacing: normal; }
+.courier-steps li strong { color: #fff; font-weight: 700; }
+.courier-steps a { color: #ffd54a; }
+.courier-cta {
+  margin: 50px 0;
+  padding: 28px 24px;
+  background: #111;
+  border: 2px solid #ffd54a;
+  border-radius: 8px;
+  text-align: center;
+}
+.courier-cta__title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 20px;
+  text-transform: uppercase;
+  color: #fff;
+  margin: 0 0 18px;
+}
+.courier-cta__btns {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+@media (max-width: 600px) {
+  .courier-who { grid-template-columns: 1fr; }
+  .courier-cta__btns .btn-cta { width: 100%; text-align: center; }
+}
+
+/* Centre the second-number line under the homepage footer buttons */
+.footer__areas-btns + .call-alt { text-align: center; }
