@@ -1868,3 +1868,7 @@ picture.fr8-pic { display: contents; }
 @media (max-width: 768px) {
   .trust-badge { white-space: normal; text-align: center; max-width: 100%; }
 }
+
+/* Google reviews links */
+a.g-reviews{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a.g-reviews:hover,a.g-reviews:focus-visible{color:#ffd54a}
