@@ -1160,10 +1160,10 @@
             <p class="fs">Fill in below — we'll WhatsApp or call you back with a price. No obligation.
             </p>
 
-            <form action="https://formsubmit.co/info@fastfr8.co.uk" method="POST">
-              <input type="hidden" name="_next" value="https://www.fastfr8.co.uk/thanks">
-              <input type="hidden" name="_subject" value="New Oldham breakdown enquiry from website">
-              <input type="hidden" name="_template" value="table">
+            <form name="recovery-oldham-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks">
+              <input type="hidden" name="form-name" value="recovery-oldham-quote" />
+              <input type="hidden" name="subject" value="New Oldham breakdown enquiry from website" />
+              <p style="display:none;"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
 
               <div class="fg">
                 <label for="name">Your Name</label>

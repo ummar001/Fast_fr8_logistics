@@ -1202,10 +1202,10 @@
           <div id="contact-form"></div>
           <p class="contact__intro">Send us a request and we will get back to you with options, pricing and next steps.
           </p>
-          <form action="https://formsubmit.co/info@fastfr8.co.uk" method="POST">
-            <input type="hidden" name="_next" value="https://www.fastfr8.co.uk/thanks">
-            <input type="hidden" name="_subject" value="New enquiry from Fast FR8 homepage">
-            <input type="hidden" name="_template" value="table">
+          <form name="homepage-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks">
+            <input type="hidden" name="form-name" value="homepage-contact" />
+            <input type="hidden" name="subject" value="New enquiry from Fast FR8 homepage" />
+            <p style="display:none;"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
             <div class="contact__row">
               <div class="contact__field">
                 <label for="name">Name*</label>
