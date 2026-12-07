@@ -1870,5 +1870,5 @@ picture.fr8-pic { display: contents; }
 }
 
 /* Google reviews links */
-a.g-reviews{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a.g-reviews{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 a.g-reviews:hover,a.g-reviews:focus-visible{color:#ffd54a}
