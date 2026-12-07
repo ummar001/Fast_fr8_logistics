@@ -1862,8 +1862,8 @@ picture.fr8-pic { display: contents; }
 .page-area .header .title { overflow-wrap: normal; word-break: keep-all; }
 .page-area .section-title { margin-top: 64px; }
 .area-roads__item > span:last-child { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 14px; text-transform: none; letter-spacing: normal; color: #aaa; }
-.footer__areas-list a { color: #ffd54a; text-decoration: none; }
-.footer__areas-list a:hover { text-decoration: underline; }
+.footer__areas-list a { font: inherit; letter-spacing: inherit; text-transform: inherit; color: #9a9a9a; text-decoration: none; }
+.footer__areas-list a:hover, .footer__areas-list a:focus-visible { color: #ffd54a; text-decoration: underline; text-underline-offset: 2px; }
 /* Longer owner-approved badge wording ("5-star reviews from customers", "Local recovery from £50"): let badges wrap */
 @media (max-width: 768px) {
   .trust-badge { white-space: normal; text-align: center; max-width: 100%; }
