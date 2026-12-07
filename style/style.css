@@ -1941,12 +1941,11 @@ section.home-quote { padding-top: 24px; padding-bottom: 24px; }
 
 /* ===========================================================
    MOBILE NAV (fix/mobile-nav, 2026-12)
-   Phones only. Desktop header is untouched: the Call button
-   is hidden above 768px and the toggle was already hidden.
+   Phones only. Desktop header is untouched (the toggle is
+   hidden above 768px).
    JS (js/js.js) adds: .is-open, .is-scrolled, .is-hidden on
    .site-nav and .nav-open on <html>.
    =========================================================== */
-.site-nav__call{ display: none; }
 
 @media (max-width: 768px){
   .site-nav--has-menu{
@@ -1981,28 +1980,6 @@ section.home-quote { padding-top: 24px; padding-bottom: 24px; }
     white-space: nowrap;
   }
 
-  /* Call button */
-  .site-nav--has-menu .site-nav__call{
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex: 0 0 auto;
-    gap: 5px;
-    min-height: 44px;
-    padding: 0 13px;
-    border-radius: 999px;
-    background: #ffd54a;
-    color: #000;
-    text-decoration: none;
-    font-family: "Syne", sans-serif;
-    font-weight: 800;
-    font-size: 12px;
-    letter-spacing: .04em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .site-nav__call-icon{ flex: 0 0 auto; }
-
   /* Hamburger / close button */
   .site-nav--has-menu .site-nav__toggle{
     display: inline-flex;
@@ -2026,7 +2003,6 @@ section.home-quote { padding-top: 24px; padding-bottom: 24px; }
     -webkit-tap-highlight-color: transparent;
   }
   .site-nav--has-menu .site-nav__toggle:focus-visible,
-  .site-nav--has-menu .site-nav__call:focus-visible,
   .site-nav--has-menu .site-nav__menu a:focus-visible{
     outline: 3px solid #ffd54a;
     outline-offset: 2px;
@@ -2095,11 +2071,9 @@ section.home-quote { padding-top: 24px; padding-bottom: 24px; }
   html.nav-open body{ overflow: hidden; }
 }
 
-/* Narrow phones (360px class): keep brand, Call and Menu on one line without clipping */
+/* Narrow phones (360px class) */
 @media (max-width: 374px){
   .site-nav--has-menu{ gap: 6px; padding-left: 14px; padding-right: 10px; }
-  .site-nav--has-menu .site-nav__call{ padding: 0 12px; }
-  .site-nav--has-menu .site-nav__call-icon{ display: none; }
   .site-nav--has-menu .site-nav__toggle{ padding: 0 11px; gap: 7px; }
 }
 
@@ -2109,4 +2083,30 @@ section.home-quote { padding-top: 24px; padding-bottom: 24px; }
   .site-nav--has-menu .site-nav__burger,
   .site-nav--has-menu .site-nav__burger::before,
   .site-nav--has-menu .site-nav__burger::after{ transition: none; }
+}
+
+/* ===========================================================
+   STICKY BOTTOM BAR: single-line buttons (fix/mobile-header-tidy)
+   Covers the homepage .sticky-cta (base styles inline in index.html)
+   and the service/area .svc-sticky-cta. SVG icons replace the ✆ glyph.
+   =========================================================== */
+@media (max-width: 768px){
+  .sticky-cta .sticky-cta__btn,
+  .svc-sticky-cta .svc-sticky-cta__btn{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    height: 48px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+  .sticky-cta .cta-icon,
+  .svc-sticky-cta .cta-icon{ flex: 0 0 auto; display: block; }
 }
