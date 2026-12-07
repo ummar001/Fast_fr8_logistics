@@ -1835,3 +1835,6 @@ html { scroll-behavior: smooth; } /* makes anchor jumps smooth */  /* [web:188] 
 
 /* Centre the second-number line under the homepage footer buttons */
 .footer__areas-btns + .call-alt { text-align: center; }
+
+/* ── Responsive WebP wrapper: let the <img> keep its existing sizing rules (2026-12 audit quick wins) ── */
+picture.fr8-pic { display: contents; }
