@@ -715,6 +715,18 @@
         display: none !important;
       }
     }
+  
+    /* Homepage work cards on phones: keep small-card text inside the card and clear of the badge */
+    .portfolio-v2__badge { z-index: 2; }
+    @media screen and (max-width: 600px) {
+      .portfolio-v2__item:not(.wide) .portfolio-v2__caption { padding: 18px 10px 8px; }
+      .portfolio-v2__item:not(.wide) .portfolio-v2__caption h3 { font-size: 12px; line-height: 1.15; overflow-wrap: anywhere; hyphens: auto; }
+      .portfolio-v2__item:not(.wide) .portfolio-v2__caption p {
+        font-size: 10.5px; line-height: 1.35;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+      }
+      .portfolio-v2__item:not(.wide) .portfolio-v2__num { font-size: 10px; }
+    }
   </style>
 </head>
 
@@ -869,8 +881,7 @@
 
 
             <div class="about-v2__reviews-img">
-              <img src="img/breakdown-recovery-24-7_hero.jpeg" alt="Fast FR8 Logistics 24/7 breakdown recovery service"
-                loading="lazy" />
+              <picture style="display:contents"><source type="image/webp" srcset="img/gallery-night-grey-suv-640.webp 640w, img/gallery-night-grey-suv-1024.webp 850w" sizes="(max-width: 768px) 100vw, 50vw" /><img src="img/gallery-night-grey-suv.jpg" srcset="img/gallery-night-grey-suv-640.jpg 640w, img/gallery-night-grey-suv.jpg 850w" sizes="(max-width: 768px) 100vw, 50vw" width="850" height="478" alt="Fast FR8 flatbed with a grey SUV strapped on at night" loading="lazy" decoding="async" /></picture>
             </div>
           </div>
           <div class="about-v2__emergency-cta"
