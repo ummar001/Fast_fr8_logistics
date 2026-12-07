@@ -13,12 +13,12 @@
     document.addEventListener('DOMContentLoaded', function() {
       document.querySelectorAll('a[href^="tel:"]').forEach(function(el) {
         el.addEventListener('click', function() {
-          gtag('event', 'phone_click', { phone_number: el.getAttribute('href').replace('tel:', ''), event_category: 'Contact', event_label: 'Call Button' });
+          gtag('event', 'phone_click', { area: 'saddleworth', page_type: 'area', phone_number: el.getAttribute('href').replace('tel:', ''), event_category: 'Contact', event_label: 'Call Button' });
         });
       });
       document.querySelectorAll('a[href*="wa.me"]').forEach(function(el) {
         el.addEventListener('click', function() {
-          gtag('event', 'whatsapp_click', { event_category: 'Contact', event_label: 'WhatsApp Button' });
+          gtag('event', 'whatsapp_click', { area: 'saddleworth', page_type: 'area', event_category: 'Contact', event_label: 'WhatsApp Button' });
         });
       });
       document.querySelectorAll('form').forEach(function(form) {

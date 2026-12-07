@@ -37,8 +37,8 @@
     gtag('js', new Date());
     gtag('config', 'G-H5VG2E6DVD');
     document.addEventListener('DOMContentLoaded', function() {
-      document.querySelectorAll('a[href^="tel:"]').forEach(el => el.addEventListener('click', () => gtag('event','phone_click',{phone_number: el.getAttribute('href').replace('tel:', ''), event_category:'Contact',event_label:'Call Button'})));
-      document.querySelectorAll('a[href*="wa.me"]').forEach(el => el.addEventListener('click', () => gtag('event','whatsapp_click',{event_category:'Contact',event_label:'WhatsApp Button'})));
+      document.querySelectorAll('a[href^="tel:"]').forEach(el => el.addEventListener('click', () => gtag('event','phone_click',{ area: 'none', page_type: 'service',phone_number: el.getAttribute('href').replace('tel:', ''), event_category:'Contact',event_label:'Call Button'})));
+      document.querySelectorAll('a[href*="wa.me"]').forEach(el => el.addEventListener('click', () => gtag('event','whatsapp_click',{ area: 'none', page_type: 'service',event_category:'Contact',event_label:'WhatsApp Button'})));
       document.querySelectorAll('form').forEach(form => form.addEventListener('submit', () => gtag('event','form_submit',{event_category:'Contact',event_label:'Contact Form'})));
     });
   </script>

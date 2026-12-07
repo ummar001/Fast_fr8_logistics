@@ -13,7 +13,7 @@
   document.addEventListener('DOMContentLoaded', function() {
     document.querySelectorAll('a[href^="tel:"]').forEach(function(el) {
       el.addEventListener('click', function() {
-        gtag('event', 'phone_click', {
+        gtag('event', 'phone_click', { area: 'none', page_type: 'service',
           phone_number: el.getAttribute('href').replace('tel:', ''), event_category: 'Contact',
           event_label: 'Call Button'
         });
@@ -23,7 +23,7 @@
     // Track WhatsApp clicks
     document.querySelectorAll('a[href*="wa.me"]').forEach(function(el) {
       el.addEventListener('click', function() {
-        gtag('event', 'whatsapp_click', {
+        gtag('event', 'whatsapp_click', { area: 'none', page_type: 'service',
           event_category: 'Contact',
           event_label: 'WhatsApp Button'
         });
