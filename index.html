@@ -25,7 +25,7 @@
           gtag('event', 'whatsapp_click', { area: 'home', page_type: 'home', event_category: 'Contact', event_label: 'WhatsApp Button' });
         });
       });
-      document.querySelectorAll('form').forEach(function (form) {
+      document.querySelectorAll('form:not([data-quote-builder])').forEach(function (form) {
         form.addEventListener('submit', function () {
           gtag('event', 'form_submit', { event_category: 'Contact', event_label: 'Contact Form' });
         });
@@ -263,7 +263,7 @@
         "name": "How do I pay?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "We confirm the price before the job starts, so you know what you will pay. We will explain the payment options when you book, and business customers can ask about account terms."
+          "text": "You can pay by cash or bank transfer. Business customers can ask about a trade account."
         }
       }
     ]
@@ -829,6 +829,32 @@
 
     <main class="main">
 
+      <section class="home-paths" aria-labelledby="paths-title">
+        <div class="content">
+          <h2 class="sr-only" id="paths-title">How can we help?</h2>
+          <div class="courier-who courier-who--3">
+            <div class="courier-who__card">
+              <h3>Broken down now?</h3>
+              <p>24/7 breakdown and emergency recovery. You speak direct to the driver.</p>
+              <div class="home-paths__btns"><a class="btn-cta" href="tel:07564029283">&#9990; Call 07564 029283</a></div>
+            </div>
+            <div class="courier-who__card">
+              <h3>Business &amp; trade accounts</h3>
+              <p>Garages, dealers, fleets and auction collections, plus same-day courier runs. Regular customers can set up a trade account.</p>
+              <div class="home-paths__btns">
+                <a class="btn-cta" href="https://wa.me/447564029283?text=Hi%20Fast%20FR8%2C%20I%27d%20like%20to%20talk%20about%20a%20business%20%2F%20trade%20account." target="_blank" rel="noopener">WhatsApp us</a>
+                <a class="btn-cta btn-cta--ghost" href="services/courier-services.html">Courier services</a>
+              </div>
+            </div>
+            <div class="courier-who__card">
+              <h3>Planned move? Get a quote</h3>
+              <p>Car, van, motorbike or non-runner moved anywhere in the UK. Answer five quick questions and send them on WhatsApp.</p>
+              <div class="home-paths__btns"><a class="btn-cta btn-cta--ghost" href="#quote-builder">Get a quote</a></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="about-v2" id="about">
         <div class="about-v2__wrapp">
 
@@ -977,6 +1003,73 @@
             <h3>Trade Rates & Accounts</h3>
             <p>Competitive trade pricing for garages, dealers, breakers and fleet operators. Set up a Fast FR8 account
               for priority booking.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-quote" id="pricing">
+        <div class="content">
+          <!-- How pricing works: owner-confirmed facts (2026-12). No exact rates yet. -->
+          <div class="pricing-block" role="region" aria-labelledby="pricing-title">
+            <h2 class="pricing-block__title" id="pricing-title">How pricing works</h2>
+            <ul class="pricing-block__list">
+              <li><strong>Local recovery from &pound;50</strong> around Oldham and Greater Manchester.</li>
+              <li><strong>Emergency call-outs</strong> include a call-out fee.</li>
+              <li><strong>Longer journeys and business accounts</strong> are quoted individually.</li>
+              <li><strong>UK-wide coverage</strong> from our base in Oldham.</li>
+              <li><strong>Pay by cash or bank transfer.</strong></li>
+            </ul>
+            <!-- CONFIRM WITH OWNER -->
+            <p class="pricing-block__note">You&rsquo;ll be quoted before we set off.</p>
+          </div>
+          <!-- WhatsApp quote builder (2026-12): js/quote-builder.js, GA4 event quote_builder_submit -->
+          <div class="quote-builder" id="quote-builder">
+            <h2 class="quote-builder__title" id="qb-title">Get a quote on WhatsApp</h2>
+            <p class="quote-builder__sub">Five quick questions. We&rsquo;ll open WhatsApp with your answers filled in &ndash; then send us a few photos of the vehicle.</p>
+            <form class="quote-builder__form" data-quote-builder data-area="home" data-page-type="home" aria-labelledby="qb-title">
+              <div class="quote-builder__grid">
+                <div class="quote-builder__field">
+                  <label class="quote-builder__label" for="qb-pickup">Pickup location or postcode</label>
+                  <input type="text" id="qb-pickup" name="pickup" placeholder="Postcode, street or town" maxlength="120" autocomplete="off" required />
+                </div>
+                <div class="quote-builder__field">
+                  <label class="quote-builder__label" for="qb-dropoff">Drop-off <span class="quote-builder__opt">(postcode or town)</span></label>
+                  <input type="text" id="qb-dropoff" name="dropoff" placeholder="Where it needs to go" maxlength="120" autocomplete="off" />
+                </div>
+                <div class="quote-builder__field">
+                  <label class="quote-builder__label" for="qb-vehicle">Vehicle type</label>
+                  <select id="qb-vehicle" name="vehicle">
+                    <option value="">Choose&hellip;</option>
+                    <option>Car</option>
+                    <option>Van</option>
+                    <option>4x4 / SUV</option>
+                    <option>Motorbike</option>
+                    <option>Parts or parcel (courier)</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <fieldset class="quote-builder__field">
+                  <legend>Does it roll/steer?</legend>
+                  <div class="quote-builder__choices">
+                    <label class="quote-builder__choice"><input type="radio" name="rolls" value="yes" /><span>Yes</span></label>
+                    <label class="quote-builder__choice"><input type="radio" name="rolls" value="no" /><span>No</span></label>
+                    <label class="quote-builder__choice"><input type="radio" name="rolls" value="not_sure" /><span>Not sure</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="quote-builder__field">
+                  <legend>How urgent?</legend>
+                  <div class="quote-builder__choices">
+                    <label class="quote-builder__choice"><input type="radio" name="urgency" value="now" required /><span>Now</span></label>
+                    <label class="quote-builder__choice"><input type="radio" name="urgency" value="today" /><span>Today</span></label>
+                    <label class="quote-builder__choice"><input type="radio" name="urgency" value="planned" /><span>Planned</span></label>
+                  </div>
+                </fieldset>
+              </div>
+              <button type="submit" class="btn-cta quote-builder__submit">Send on WhatsApp</button>
+              <p class="quote-builder__note">Opens WhatsApp to 07564 029283. Nothing is sent until you press send.</p>
+              <p class="quote-builder__error" role="alert" hidden></p>
+              <p class="quote-builder__done" role="status" hidden></p>
+            </form>
           </div>
         </div>
       </section>
@@ -1162,7 +1255,7 @@
           </details>
           <details class="faq-v2__item">
             <summary>How do I pay?</summary>
-            <p>We confirm the price before the job starts, so you know what you will pay. We will explain the payment options when you book, and business customers can ask about <strong>account terms</strong>.</p>
+            <p>You can pay by <strong>cash or bank transfer</strong>. Business customers can ask about a <strong>trade account</strong>.</p>
           </details>
         </div>
       </section>
@@ -1287,79 +1380,101 @@
       </div>
       <div class="footer__areas">
         <h3 class="footer__areas-title">Areas We Cover &ndash; 24/7 Breakdown Recovery</h3>
-        <div class="footer__areas-grid">
-          <ul class="footer__areas-list">
-            <li>&#10003; Breakdown Recovery Prestwich</li>
-            <li>&#10003; Breakdown Recovery Old Trafford</li>
-            <li>&#10003; Breakdown Recovery Whalley Range</li>
-            <li>&#10003; Breakdown Recovery Pendlebury</li>
-            <li>&#10003; Breakdown Recovery Swinton</li>
-            <li>&#10003; Breakdown Recovery Kearsley</li>
-            <li>&#10003; Breakdown Recovery Chadderton</li>
-            <li>&#10003; Breakdown Recovery Middleton</li>
-            <li>&#10003; Breakdown Recovery Harpurhey</li>
-            <li>&#10003; Breakdown Recovery Simister</li>
-            <li>&#10003; Breakdown Recovery Denton</li>
-            <li>&#10003; Breakdown Recovery Ashton-under-Lyne</li>
-            <li>&#10003; Breakdown Recovery Bury</li>
-            <li>&#10003; Breakdown Recovery Urmston</li>
-            <li>&#10003; Breakdown Recovery Cheadle</li>
-            <li><a href="areas/saddleworth.html">&#10003; Breakdown Recovery Saddleworth</a></li>
-          </ul>
-          <ul class="footer__areas-list">
-            <li>&#10003; Breakdown Recovery Stockport</li>
-            <li>&#10003; Breakdown Recovery Sale</li>
-            <li>&#10003; Breakdown Recovery Northenden</li>
-            <li>&#10003; Breakdown Recovery Wythenshawe</li>
-            <li>&#10003; Breakdown Recovery Gatley</li>
-            <li>&#10003; Breakdown Recovery Longsight</li>
-            <li>&#10003; Breakdown Recovery Openshaw</li>
-            <li>&#10003; Breakdown Recovery Droylsden</li>
-            <li>&#10003; Breakdown Recovery Failsworth</li>
-            <li>&#10003; Breakdown Recovery Whitefield</li>
-            <li>&#10003; Breakdown Recovery Marple</li>
-            <li>&#10003; Breakdown Recovery Bramhall</li>
-            <li>&#10003; Breakdown Recovery Stalybridge</li>
-            <li>&#10003; Breakdown Recovery Tyldesley</li>
-            <li>&#10003; Breakdown Recovery Radcliffe</li>
-            <li><a href="areas/mossley.html">&#10003; Breakdown Recovery Mossley</a></li>
-          </ul>
-          <ul class="footer__areas-list">
-            <li>&#10003; Breakdown Recovery Bolton</li>
-            <li>&#10003; Breakdown Recovery Blackley</li>
-            <li>&#10003; Breakdown Recovery Clayton</li>
-            <li>&#10003; Breakdown Recovery Belle Vue</li>
-            <li>&#10003; Breakdown Recovery Rochdale</li>
-            <li>&#10003; Breakdown Recovery Eccles</li>
-            <li>&#10003; Breakdown Recovery Stretford</li>
-            <li>&#10003; Breakdown Recovery Hyde</li>
-            <li>&#10003; Breakdown Recovery Didsbury</li>
-            <li>&#10003; Breakdown Recovery Ancoats</li>
-            <li>&#10003; Breakdown Recovery Salford</li>
-            <li>&#10003; Breakdown Recovery Audenshaw</li>
-            <li>&#10003; Breakdown Recovery Burnage</li>
-            <li>&#10003; Breakdown Recovery Heald Green</li>
-            <li>&#10003; Breakdown Recovery Manchester Airport</li>
-            <li><a href="areas/lees.html">&#10003; Breakdown Recovery Lees</a></li>
-          </ul>
-          <ul class="footer__areas-list">
-            <li>&#10003; Breakdown Recovery Altrincham</li>
-            <li>&#10003; Breakdown Recovery Timperley</li>
-            <li>&#10003; Breakdown Recovery Leigh</li>
-            <li>&#10003; Breakdown Recovery Worsley</li>
-            <li>&#10003; Breakdown Recovery Clifton</li>
-            <li>&#10003; Breakdown Recovery Parrs Wood</li>
-            <li>&#10003; Breakdown Recovery Unsworth</li>
-            <li>&#10003; Breakdown Recovery Irlam</li>
-            <li>&#10003; Breakdown Recovery Gorton</li>
-            <li>&#10003; Breakdown Recovery Chorlton</li>
-            <li>&#10003; Breakdown Recovery Pendleton</li>
-            <li>&#10003; Breakdown Recovery Smedley</li>
-            <li>&#10003; Breakdown Recovery Littlemoss</li>
-            <li>&#10003; Breakdown Recovery Bredbury</li>
-            <li><a href="areas/royton.html">&#10003; Breakdown Recovery Royton</a></li>
-            <li><a href="areas/shaw.html">&#10003; Breakdown Recovery Shaw</a></li>
-          </ul>
+        <div class="footer__areas-grid footer__areas-grid--grouped">
+          <div class="footer__areas-col">
+            <h4 class="footer__areas-group" id="fa-g1">Oldham &amp; Saddleworth</h4>
+            <ul class="footer__areas-list" aria-labelledby="fa-g1">
+              <li>&#10003; Breakdown Recovery Chadderton</li>
+              <li>&#10003; Breakdown Recovery Failsworth</li>
+              <li><a href="areas/lees.html">&#10003; Breakdown Recovery Lees</a></li>
+              <li><a href="areas/royton.html">&#10003; Breakdown Recovery Royton</a></li>
+              <li><a href="areas/saddleworth.html">&#10003; Breakdown Recovery Saddleworth</a></li>
+              <li><a href="areas/shaw.html">&#10003; Breakdown Recovery Shaw</a></li>
+            </ul>
+          </div>
+          <div class="footer__areas-col">
+            <h4 class="footer__areas-group" id="fa-g2">Rochdale &amp; Bury</h4>
+            <ul class="footer__areas-list" aria-labelledby="fa-g2">
+              <li>&#10003; Breakdown Recovery Bury</li>
+              <li>&#10003; Breakdown Recovery Middleton</li>
+              <li>&#10003; Breakdown Recovery Prestwich</li>
+              <li>&#10003; Breakdown Recovery Radcliffe</li>
+              <li>&#10003; Breakdown Recovery Rochdale</li>
+              <li>&#10003; Breakdown Recovery Simister</li>
+              <li>&#10003; Breakdown Recovery Unsworth</li>
+              <li>&#10003; Breakdown Recovery Whitefield</li>
+            </ul>
+          </div>
+          <div class="footer__areas-col">
+            <h4 class="footer__areas-group" id="fa-g3">Tameside</h4>
+            <ul class="footer__areas-list" aria-labelledby="fa-g3">
+              <li>&#10003; Breakdown Recovery Ashton-under-Lyne</li>
+              <li>&#10003; Breakdown Recovery Audenshaw</li>
+              <li>&#10003; Breakdown Recovery Denton</li>
+              <li>&#10003; Breakdown Recovery Droylsden</li>
+              <li>&#10003; Breakdown Recovery Hyde</li>
+              <li>&#10003; Breakdown Recovery Littlemoss</li>
+              <li><a href="areas/mossley.html">&#10003; Breakdown Recovery Mossley</a></li>
+              <li>&#10003; Breakdown Recovery Stalybridge</li>
+            </ul>
+          </div>
+          <div class="footer__areas-col">
+            <h4 class="footer__areas-group" id="fa-g4">Manchester &amp; Salford</h4>
+            <ul class="footer__areas-list" aria-labelledby="fa-g4">
+              <li>&#10003; Breakdown Recovery Ancoats</li>
+              <li>&#10003; Breakdown Recovery Belle Vue</li>
+              <li>&#10003; Breakdown Recovery Blackley</li>
+              <li>&#10003; Breakdown Recovery Burnage</li>
+              <li>&#10003; Breakdown Recovery Chorlton</li>
+              <li>&#10003; Breakdown Recovery Clayton</li>
+              <li>&#10003; Breakdown Recovery Clifton</li>
+              <li>&#10003; Breakdown Recovery Didsbury</li>
+              <li>&#10003; Breakdown Recovery Eccles</li>
+              <li>&#10003; Breakdown Recovery Gorton</li>
+              <li>&#10003; Breakdown Recovery Harpurhey</li>
+              <li>&#10003; Breakdown Recovery Irlam</li>
+              <li>&#10003; Breakdown Recovery Longsight</li>
+              <li>&#10003; Breakdown Recovery Openshaw</li>
+              <li>&#10003; Breakdown Recovery Parrs Wood</li>
+              <li>&#10003; Breakdown Recovery Pendlebury</li>
+              <li>&#10003; Breakdown Recovery Pendleton</li>
+              <li>&#10003; Breakdown Recovery Salford</li>
+              <li>&#10003; Breakdown Recovery Smedley</li>
+              <li>&#10003; Breakdown Recovery Swinton</li>
+              <li>&#10003; Breakdown Recovery Whalley Range</li>
+              <li>&#10003; Breakdown Recovery Worsley</li>
+            </ul>
+          </div>
+          <div class="footer__areas-col">
+            <h4 class="footer__areas-group" id="fa-g5">Stockport &amp; South</h4>
+            <ul class="footer__areas-list" aria-labelledby="fa-g5">
+              <li>&#10003; Breakdown Recovery Altrincham</li>
+              <li>&#10003; Breakdown Recovery Bramhall</li>
+              <li>&#10003; Breakdown Recovery Bredbury</li>
+              <li>&#10003; Breakdown Recovery Cheadle</li>
+              <li>&#10003; Breakdown Recovery Gatley</li>
+              <li>&#10003; Breakdown Recovery Heald Green</li>
+              <li>&#10003; Breakdown Recovery Manchester Airport</li>
+              <li>&#10003; Breakdown Recovery Marple</li>
+              <li>&#10003; Breakdown Recovery Northenden</li>
+              <li>&#10003; Breakdown Recovery Old Trafford</li>
+              <li>&#10003; Breakdown Recovery Sale</li>
+              <li>&#10003; Breakdown Recovery Stockport</li>
+              <li>&#10003; Breakdown Recovery Stretford</li>
+              <li>&#10003; Breakdown Recovery Timperley</li>
+              <li>&#10003; Breakdown Recovery Urmston</li>
+              <li>&#10003; Breakdown Recovery Wythenshawe</li>
+            </ul>
+          </div>
+          <div class="footer__areas-col">
+            <h4 class="footer__areas-group" id="fa-g6">Bolton &amp; Wigan</h4>
+            <ul class="footer__areas-list" aria-labelledby="fa-g6">
+              <li>&#10003; Breakdown Recovery Bolton</li>
+              <li>&#10003; Breakdown Recovery Kearsley</li>
+              <li>&#10003; Breakdown Recovery Leigh</li>
+              <li>&#10003; Breakdown Recovery Tyldesley</li>
+            </ul>
+          </div>
         </div>
         <hr class="footer__areas-divider">
         <hr class="footer__areas-divider">
@@ -1452,6 +1567,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
   <script src="js/luxy.js"></script>
   <script src="js/js.js"></script>
+  <script src="js/quote-builder.js" defer></script>
 
   <a class="whatsapp-float"
     href="https://wa.me/447564029283?text=Hi%20Fast%20Fr8%2C%20I%20need%20help%20with%20a%20recovery%2Ftransport%20job"

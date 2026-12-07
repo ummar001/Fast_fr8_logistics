@@ -31,7 +31,7 @@
       });
 
       // Track form submissions
-      document.querySelectorAll('form').forEach(function(form) {
+      document.querySelectorAll('form:not([data-quote-builder])').forEach(function(form) {
         form.addEventListener('submit', function() {
           gtag('event', 'form_submit', {
             event_category: 'Contact',
@@ -712,6 +712,56 @@
             </div>
           </div>
 
+          <!-- WhatsApp quote builder (2026-12): js/quote-builder.js, GA4 event quote_builder_submit -->
+          <div class="quote-builder" id="quote-builder">
+            <h2 class="quote-builder__title" id="qb-title">Get a quote on WhatsApp</h2>
+            <p class="quote-builder__sub">Five quick questions. We&rsquo;ll open WhatsApp with your answers filled in &ndash; then send us a few photos of the vehicle.</p>
+            <form class="quote-builder__form" data-quote-builder data-area="none" data-page-type="service" aria-labelledby="qb-title">
+              <div class="quote-builder__grid">
+                <div class="quote-builder__field">
+                  <label class="quote-builder__label" for="qb-pickup">Pickup location or postcode</label>
+                  <input type="text" id="qb-pickup" name="pickup" placeholder="Postcode, street or town" maxlength="120" autocomplete="off" required />
+                </div>
+                <div class="quote-builder__field">
+                  <label class="quote-builder__label" for="qb-dropoff">Drop-off <span class="quote-builder__opt">(postcode or town)</span></label>
+                  <input type="text" id="qb-dropoff" name="dropoff" placeholder="Where it needs to go" maxlength="120" autocomplete="off" />
+                </div>
+                <div class="quote-builder__field">
+                  <label class="quote-builder__label" for="qb-vehicle">Vehicle type</label>
+                  <select id="qb-vehicle" name="vehicle">
+                    <option value="">Choose&hellip;</option>
+                    <option>Car</option>
+                    <option>Van</option>
+                    <option>4x4 / SUV</option>
+                    <option>Motorbike</option>
+                    <option>Parts or parcel (courier)</option>
+                    <option>Other</option>
+                  </select>
+                </div>
+                <fieldset class="quote-builder__field">
+                  <legend>Does it roll/steer?</legend>
+                  <div class="quote-builder__choices">
+                    <label class="quote-builder__choice"><input type="radio" name="rolls" value="yes" /><span>Yes</span></label>
+                    <label class="quote-builder__choice"><input type="radio" name="rolls" value="no" /><span>No</span></label>
+                    <label class="quote-builder__choice"><input type="radio" name="rolls" value="not_sure" /><span>Not sure</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="quote-builder__field">
+                  <legend>How urgent?</legend>
+                  <div class="quote-builder__choices">
+                    <label class="quote-builder__choice"><input type="radio" name="urgency" value="now" required /><span>Now</span></label>
+                    <label class="quote-builder__choice"><input type="radio" name="urgency" value="today" /><span>Today</span></label>
+                    <label class="quote-builder__choice"><input type="radio" name="urgency" value="planned" /><span>Planned</span></label>
+                  </div>
+                </fieldset>
+              </div>
+              <button type="submit" class="btn-cta quote-builder__submit">Send on WhatsApp</button>
+              <p class="quote-builder__note">Opens WhatsApp to 07564 029283. Nothing is sent until you press send.</p>
+              <p class="quote-builder__error" role="alert" hidden></p>
+              <p class="quote-builder__done" role="status" hidden></p>
+            </form>
+          </div>
+
           <!-- HOW IT WORKS -->
           <h2 class="section-title">How It <span class="stroke">Works</span><span class="section-title__square"></span></h2>
           <div class="steps">
@@ -846,6 +896,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
   <script src="../js/luxy.js"></script>
   <script src="../js/js.js"></script>
+  <script src="../js/quote-builder.js" defer></script>
 
   <!-- Mobile sticky Call / WhatsApp bar -->
   <div class="svc-sticky-cta">

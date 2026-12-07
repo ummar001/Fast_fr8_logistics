@@ -1881,3 +1881,60 @@ a.g-reviews:hover,a.g-reviews:focus-visible{color:#ffd54a}
 .cg-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(to top,rgba(0,0,0,.88),transparent);font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#fff;line-height:1.3}
 .cg-note{font-family:'Inter',sans-serif;font-size:12px;color:#777;margin:8px 0 0}
 @media (min-width:600px){.courier-gallery{grid-template-columns:repeat(3,1fr);gap:10px}.cg-card figcaption{font-size:11px}}
+
+/* ── How pricing works (owner-confirmed facts, 2026-12) ── */
+.pricing-block { margin: 32px 0 48px; padding: 24px; background: #111; border: 1px solid #1a1a1a; border-left: 3px solid #ffd54a; border-radius: 8px; text-align: left; }
+.pricing-block__title { margin: 0 0 16px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
+.pricing-block__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pricing-block__list li { position: relative; padding-left: 26px; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 15px; line-height: 1.55; color: #bbb; text-transform: none; letter-spacing: normal; }
+.pricing-block__list li::before { content: '\2713'; position: absolute; left: 0; top: 0; font-family: 'Inter', sans-serif; font-weight: 700; color: #ffd54a; }
+.pricing-block__list strong { font-family: 'Inter', sans-serif; font-weight: 700; color: #fff; }
+.pricing-block__note { margin: 16px 0 0; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 13px; line-height: 1.5; color: #888; text-transform: none; letter-spacing: normal; }
+
+/* ── WhatsApp quote builder (2026-12) ── */
+.quote-builder { margin: 32px 0 48px; padding: 24px; background: #111; border: 2px solid #ffd54a; border-radius: 8px; text-align: left; scroll-margin-top: 90px; }
+.quote-builder__title { margin: 0 0 6px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 20px; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; }
+.quote-builder__sub { margin: 0 0 20px; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 14px; line-height: 1.55; color: #aaa; text-transform: none; letter-spacing: normal; }
+.quote-builder__grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.quote-builder__field { display: flex; flex-direction: column; gap: 8px; min-width: 0; border: 0; margin: 0; padding: 0; }
+.quote-builder__label, .quote-builder__field legend { padding: 0; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #ddd; }
+.quote-builder__field legend { margin-bottom: 8px; }
+.quote-builder__opt { font-family: 'Inter', sans-serif; font-weight: 400; font-size: 12px; letter-spacing: normal; text-transform: none; color: #777; }
+.quote-builder input[type="text"], .quote-builder select { width: 100%; min-height: 48px; padding: 12px 14px; background: #0a0a0a; border: 1px solid #333; border-radius: 6px; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 16px; color: #f5f5f5; text-transform: none; letter-spacing: normal; }
+.quote-builder input[type="text"]::placeholder { color: #666; }
+.quote-builder input[type="text"]:focus, .quote-builder select:focus { outline: none; border-color: #ffd54a; }
+.quote-builder__choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.quote-builder__choice { position: relative; flex: 1 1 0; min-width: 90px; }
+.quote-builder__choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.quote-builder__choice span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 12px; border: 1px solid #333; border-radius: 999px; background: #0a0a0a; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 14px; color: #ddd; text-align: center; text-transform: none; letter-spacing: normal; cursor: pointer; }
+.quote-builder__choice input:checked + span { background: #ffd54a; border-color: #ffd54a; color: #0a0a0a; }
+.quote-builder__choice input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+.quote-builder__submit { width: 100%; margin-top: 20px; border: 0; cursor: pointer; font-family: 'Syne', sans-serif; }
+.quote-builder__note, .quote-builder__done { margin: 12px 0 0; font-family: 'Inter', sans-serif; font-weight: 400; font-size: 13px; line-height: 1.5; color: #888; text-transform: none; letter-spacing: normal; }
+.quote-builder__done { color: #ffd54a; font-weight: 700; }
+.quote-builder__error { margin: 12px 0 0; font-family: 'Inter', sans-serif; font-weight: 700; font-size: 13px; color: #ff8a80; text-transform: none; letter-spacing: normal; }
+@media (min-width: 700px) {
+  .quote-builder { padding: 32px; }
+  .quote-builder__grid { grid-template-columns: 1fr 1fr; }
+  .quote-builder__submit { width: auto; min-width: 280px; }
+}
+
+/* ── Homepage customer paths (2026-12) — reuses .courier-who cards ── */
+section.home-paths { padding-top: 48px; padding-bottom: 8px; }
+section.home-quote { padding-top: 24px; padding-bottom: 24px; }
+.home-paths .courier-who, .home-quote .content > * { max-width: 1100px; margin-left: auto; margin-right: auto; }
+.courier-who--3 { grid-template-columns: 1fr; }
+.courier-who--3 .courier-who__card { display: flex; flex-direction: column; gap: 14px; }
+.courier-who--3 .courier-who__card p { flex: 1; }
+.home-paths__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.home-paths__btns .btn-cta { flex: 1 1 auto; text-align: center; }
+@media (min-width: 900px) {
+  .courier-who--3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ── Homepage footer: towns grouped by area (2026-12) ── */
+.footer__areas-grid--grouped { grid-template-columns: repeat(3, 1fr); gap: 28px 24px; }
+.footer__areas-group { margin: 0 0 8px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 12px; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: #9e9e9e; }
+@media (max-width: 768px) {
+  .footer__areas-grid--grouped { grid-template-columns: repeat(2, 1fr); gap: 22px 16px; }
+}
