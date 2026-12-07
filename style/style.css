@@ -1872,3 +1872,12 @@ picture.fr8-pic { display: contents; }
 /* Google reviews links */
 a.g-reviews{font:inherit;letter-spacing:inherit;text-transform:inherit;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 a.g-reviews:hover,a.g-reviews:focus-visible{color:#ffd54a}
+
+/* Courier page gallery (illustrations) */
+.courier-gallery{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:24px 0 8px}
+.cg-card{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:8px;border:1px solid #1a1a1a;background:#111}
+.cg-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.cg-card:hover img{transform:scale(1.04)}
+.cg-card figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(to top,rgba(0,0,0,.88),transparent);font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#fff;line-height:1.3}
+.cg-note{font-family:'Inter',sans-serif;font-size:12px;color:#777;margin:8px 0 0}
+@media (min-width:600px){.courier-gallery{grid-template-columns:repeat(3,1fr);gap:10px}.cg-card figcaption{font-size:11px}}
