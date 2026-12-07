@@ -91,7 +91,7 @@
       min-height: 70vh; overflow: hidden;
     }
     .hero-bg { position: absolute; inset: 0; z-index: 1; }
-    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 30% center; }
     .hero-overlay {
       position: absolute; inset: 0; z-index: 2;
       background: linear-gradient(180deg, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0.78) 100%);
@@ -249,6 +249,7 @@
       .hero-btns .btn-cta { width: auto; min-width: 180px; }
       .photo-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
       .pc.span2 { grid-column: span 1; }
+      .pc.span2.r169 { aspect-ratio: 4/3; }
       .pc.span3 { grid-column: span 3; }
       .night-btns { flex-direction: row; justify-content: center; }
       .night-btns .btn-cta { width: auto; min-width: 200px; }
@@ -282,8 +283,11 @@
     <!-- ═══ HERO ═══ -->
     <header class="header">
       <div class="hero-bg">
-        <img src="../img/recovery-juke-night.jpg"
-             alt="Fast FR8 flatbed recovery truck at night, Manchester Road" loading="eager" />
+        <picture style="display:contents">
+          <source type="image/webp" srcset="../img/gallery-night-crossover-640.webp 640w, ../img/gallery-night-crossover-1024.webp 1024w" sizes="(max-width: 768px) 170vh, 100vw" />
+          <img src="../img/gallery-night-crossover.jpg" srcset="../img/gallery-night-crossover-640.jpg 640w, ../img/gallery-night-crossover.jpg 1024w" sizes="(max-width: 768px) 170vh, 100vw"
+               width="1024" height="576" alt="Fast FR8 flatbed with a Nissan Juke strapped on at night under street lights" loading="eager" fetchpriority="high" />
+        </picture>
       </div>
       <div class="hero-overlay"></div>
       <h1 class="title" data-splitting>
@@ -312,69 +316,55 @@
         <div class="g-section">
           <h2>Car <span class="sk">Recovery</span></h2>
           <p class="sub">All makes and sizes safely loaded, strapped and transported. Fully insured throughout.</p>
-
           <div class="photo-grid">
-            <div class="pc r169 span2">
-              <img src="../img/recovery-audi-full.jpg"
-                   alt="Fast FR8 flatbed recovery truck with Audi A1 loaded, Greater Manchester" loading="lazy" />
-              <div class="pc-cap">Audi A1 — flatbed recovery, Greater Manchester</div>
+            <div class="pc r43">
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-grey-hatchback-street-640.webp 640w, ../img/gallery-grey-hatchback-street-1024.webp 1024w" sizes="(max-width: 599px) 50vw, 33vw" />
+                <img src="../img/gallery-grey-hatchback-street.jpg" srcset="../img/gallery-grey-hatchback-street-640.jpg 640w, ../img/gallery-grey-hatchback-street.jpg 1024w" sizes="(max-width: 599px) 50vw, 33vw"
+                     width="1024" height="576" alt="Fast FR8 flatbed with a grey hatchback strapped on, parked on a residential street" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">Grey hatchback — residential street</div>
               <div class="pc-badge">✓ Insured</div>
             </div>
             <div class="pc r43">
-              <img src="../img/recovery-audi-side.jpg"
-                   alt="Fast FR8 Mercedes Sprinter flatbed with black Audi A1" loading="lazy" />
-              <div class="pc-cap">Audi A1 recovery</div>
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-black-hatchback-640.webp 640w, ../img/gallery-black-hatchback-1024.webp 1024w" sizes="(max-width: 599px) 50vw, 33vw" />
+                <img src="../img/gallery-black-hatchback.jpg" srcset="../img/gallery-black-hatchback-640.jpg 640w, ../img/gallery-black-hatchback.jpg 1024w" sizes="(max-width: 599px) 50vw, 33vw"
+                     width="1024" height="576" alt="Black hatchback strapped onto the Fast FR8 flatbed beside a railing fence" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">Black hatchback — loaded &amp; strapped</div>
             </div>
             <div class="pc r43">
-              <img src="../img/recovery-audi-loaded.jpg"
-                   alt="Audi A1 fully strapped on Fast FR8 flatbed" loading="lazy" />
-              <div class="pc-cap">Secure strap-down</div>
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-red-hatchback-yard-640.webp 640w, ../img/gallery-red-hatchback-yard-1024.webp 1024w" sizes="(max-width: 599px) 50vw, 33vw" />
+                <img src="../img/gallery-red-hatchback-yard.jpg" srcset="../img/gallery-red-hatchback-yard-640.jpg 640w, ../img/gallery-red-hatchback-yard.jpg 1024w" sizes="(max-width: 599px) 50vw, 33vw"
+                     width="1024" height="576" alt="Red hatchback strapped onto the Fast FR8 flatbed in a yard" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">Red hatchback — yard collection</div>
             </div>
             <div class="pc r43">
-              <img src="../img/recovery-audi-a1-portrait.jpg"
-                   alt="Fast FR8 Audi A1 recovery portrait" loading="lazy" />
-              <div class="pc-cap">Ready to go</div>
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-blue-hatchback-street-640.webp 640w, ../img/gallery-blue-hatchback-street-1024.webp 1024w" sizes="(max-width: 599px) 50vw, 33vw" />
+                <img src="../img/gallery-blue-hatchback-street.jpg" srcset="../img/gallery-blue-hatchback-street-640.jpg 640w, ../img/gallery-blue-hatchback-street.jpg 1024w" sizes="(max-width: 599px) 50vw, 33vw"
+                     width="1024" height="576" alt="Blue hatchback on the Fast FR8 flatbed on a terraced street" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">Blue hatchback — terraced street</div>
             </div>
             <div class="pc r43">
-              <img src="../img/recovery-mini-blue.jpg"
-                   alt="MINI Countryman breakdown recovery Oldham" loading="lazy" />
-              <div class="pc-cap">MINI Countryman — Oldham</div>
-              <div class="pc-badge">24/7</div>
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-small-hatchback-blue-640.webp 360w, ../img/gallery-small-hatchback-blue-1024.webp 576w" sizes="(max-width: 599px) 50vw, 33vw" />
+                <img src="../img/gallery-small-hatchback-blue.jpg" srcset="../img/gallery-small-hatchback-blue-640.jpg 360w, ../img/gallery-small-hatchback-blue.jpg 576w" sizes="(max-width: 599px) 50vw, 33vw"
+                     width="576" height="1024" alt="Small light-blue hatchback loaded on the Fast FR8 flatbed on a wet, overcast day" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">Small hatchback — wet day</div>
             </div>
             <div class="pc r43">
-              <img src="../img/recovery-mini-sunny.jpg"
-                   alt="MINI recovery sunny day Greater Manchester" loading="lazy" />
-              <div class="pc-cap">MINI transport</div>
-            </div>
-            <div class="pc r43">
-              <img src="../img/recovery-fiat500-blue.jpg"
-                   alt="Fiat 500 blue recovery on Fast FR8 flatbed" loading="lazy" />
-              <div class="pc-cap">Fiat 500 — recovered</div>
-            </div>
-            <div class="pc r43">
-              <img src="../img/recovery-fiat500-portrait.jpg"
-                   alt="Fast FR8 flatbed with Fiat 500, amber lights on" loading="lazy" />
-              <div class="pc-cap">Fiat 500 — loaded &amp; secured</div>
-            </div>
-            <div class="pc r43">
-              <img src="../img/recovery-corsa-red.jpg"
-                   alt="Vauxhall Corsa red recovery flatbed Greater Manchester" loading="lazy" />
-              <div class="pc-cap">Vauxhall Corsa — breakdown</div>
-            </div>
-            <div class="pc r43">
-              <img src="../img/recovery-astra-grey.jpg"
-                   alt="Vauxhall Astra grey recovery Oldham Montague Road" loading="lazy" />
-              <div class="pc-cap">Astra — Oldham</div>
-            </div>
-            <div class="pc r43">
-              <img src="../img/recovery-lexus-saloon.jpg"
-                   alt="Lexus saloon recovery Manchester city centre" loading="lazy" />
-              <div class="pc-cap">Lexus — Manchester</div>
-            </div>
-            <div class="pc r43">
-              <img src="../img/recovery-red-car-portrait.jpg"
-                   alt="Fast FR8 recovery portrait red car" loading="lazy" />
-              <div class="pc-cap">Car recovery — portrait</div>
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-blue-hatchback-carpark-640.webp 640w, ../img/gallery-blue-hatchback-carpark-1024.webp 1024w" sizes="(max-width: 599px) 50vw, 33vw" />
+                <img src="../img/gallery-blue-hatchback-carpark.jpg" srcset="../img/gallery-blue-hatchback-carpark-640.jpg 640w, ../img/gallery-blue-hatchback-carpark.jpg 1024w" sizes="(max-width: 599px) 50vw, 33vw"
+                     width="1024" height="577" alt="Blue hatchback on the Fast FR8 flatbed beside a multi-storey car park" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">Blue hatchback — car park</div>
             </div>
           </div>
         </div>
@@ -382,8 +372,11 @@
         <!-- ═══ NIGHT BAND ═══ -->
         <div class="night-band">
           <div class="night-band-bg">
-            <img src="../img/recovery-night-van.jpg"
-                 alt="Fast FR8 flatbed recovery truck at night, amber lights — 24/7 service" loading="lazy" />
+            <picture style="display:contents">
+              <source type="image/webp" srcset="../img/gallery-night-amber-suv-2-640.webp 640w, ../img/gallery-night-amber-suv-2-1024.webp 1024w" sizes="100vw" />
+              <img src="../img/gallery-night-amber-suv-2.jpg" srcset="../img/gallery-night-amber-suv-2-640.jpg 640w, ../img/gallery-night-amber-suv-2.jpg 1024w" sizes="100vw"
+                   width="1024" height="577" alt="Fast FR8 flatbed loading a vehicle at night under an amber beacon" loading="lazy" decoding="async" />
+            </picture>
           </div>
           <div class="night-band-ov"></div>
           <div class="night-band-inner">
@@ -402,24 +395,32 @@
         <div class="g-section">
           <h2>Night <span class="sk">Recovery</span></h2>
           <p class="sub">3am or rush hour — we're always operational. No extra charge for unsociable hours.</p>
-
           <div class="photo-grid">
             <div class="pc r169 span2">
-              <img src="../img/recovery-juke-night.jpg"
-                   alt="Nissan Juke Kiiro recovery at night, Manchester Road" loading="lazy" />
-              <div class="pc-cap">Nissan Juke Kiiro — Manchester Road, night job</div>
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-night-crossover-640.webp 640w, ../img/gallery-night-crossover-1024.webp 1024w" sizes="(max-width: 599px) 100vw, 33vw" />
+                <img src="../img/gallery-night-crossover.jpg" srcset="../img/gallery-night-crossover-640.jpg 640w, ../img/gallery-night-crossover.jpg 1024w" sizes="(max-width: 599px) 100vw, 33vw"
+                     width="1024" height="576" alt="Fast FR8 flatbed with a grey Nissan Juke strapped on at night under street lights" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">Nissan Juke — night job under street lights</div>
               <div class="pc-badge dark">🌙 Night</div>
             </div>
             <div class="pc r43">
-              <img src="../img/recovery-suv-night.jpg"
-                   alt="Fast FR8 SUV recovery at night Greater Manchester" loading="lazy" />
-              <div class="pc-cap">SUV — night recovery</div>
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-night-hatchback-wet-640.webp 640w, ../img/gallery-night-hatchback-wet-1024.webp 1024w" sizes="(max-width: 599px) 50vw, 33vw" />
+                <img src="../img/gallery-night-hatchback-wet.jpg" srcset="../img/gallery-night-hatchback-wet-640.jpg 640w, ../img/gallery-night-hatchback-wet.jpg 1024w" sizes="(max-width: 599px) 50vw, 33vw"
+                     width="1024" height="577" alt="Dark hatchback loaded on the Fast FR8 flatbed on a wet night" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">Dark hatchback — wet night</div>
               <div class="pc-badge dark">🌙 Night</div>
             </div>
             <div class="pc r43">
-              <img src="../img/fleet-sprinter-night.jpg"
-                   alt="Fast FR8 Mercedes Sprinter flatbed at night" loading="lazy" />
-              <div class="pc-cap">Fleet — operational 24/7</div>
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-night-white-suv-640.webp 640w, ../img/gallery-night-white-suv-1024.webp 1024w" sizes="(max-width: 599px) 50vw, 33vw" />
+                <img src="../img/gallery-night-white-suv.jpg" srcset="../img/gallery-night-white-suv-640.jpg 640w, ../img/gallery-night-white-suv.jpg 1024w" sizes="(max-width: 599px) 50vw, 33vw"
+                     width="1024" height="576" alt="White SUV on the Fast FR8 flatbed at night, headlights on" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">White SUV — night recovery</div>
               <div class="pc-badge dark">🌙 Night</div>
             </div>
           </div>
@@ -429,43 +430,63 @@
         <div class="g-section">
           <h2>SUVs &amp; <span class="sk">Vans</span></h2>
           <p class="sub">Cars, SUVs, vans and LCVs up to 3.5t — all handled on our flatbed Mercedes Sprinters.</p>
-
           <div class="photo-grid">
-            <div class="pc r43">
-              <img src="../img/recovery-suv-daylight.jpg"
-                   alt="Fast FR8 SUV recovery daylight Greater Manchester" loading="lazy" />
-              <div class="pc-cap">SUV — daylight recovery</div>
-            </div>
-            <div class="pc r43">
-              <img src="../img/recovery-van-commercial.jpg"
-                   alt="Commercial van recovery Fast FR8 Greater Manchester" loading="lazy" />
-              <div class="pc-cap">Van — commercial recovery</div>
+            <div class="pc r169 span2">
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-white-van-640.webp 640w, ../img/gallery-white-van-1024.webp 1024w" sizes="(max-width: 599px) 100vw, 33vw" />
+                <img src="../img/gallery-white-van.jpg" srcset="../img/gallery-white-van-640.jpg 640w, ../img/gallery-white-van.jpg 1024w" sizes="(max-width: 599px) 100vw, 33vw"
+                     width="1024" height="576" alt="White van strapped onto the Fast FR8 Mercedes Sprinter flatbed" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">White van — loaded &amp; strapped</div>
               <div class="pc-badge">Vans</div>
             </div>
             <div class="pc r43">
-              <img src="../img/recovery-audi-a1-2.jpg"
-                   alt="Fast FR8 flatbed recovery portrait Audi A1" loading="lazy" />
-              <div class="pc-cap">Audi A1 — portrait</div>
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-small-suv-blue-640.webp 640w, ../img/gallery-small-suv-blue-1024.webp 1024w" sizes="(max-width: 599px) 50vw, 33vw" />
+                <img src="../img/gallery-small-suv-blue.jpg" srcset="../img/gallery-small-suv-blue-640.jpg 640w, ../img/gallery-small-suv-blue.jpg 1024w" sizes="(max-width: 599px) 50vw, 33vw"
+                     width="1024" height="576" alt="Blue small SUV on the Fast FR8 flatbed on a residential street" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">Blue small SUV — residential street</div>
+            </div>
+            <div class="pc r43">
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-small-suv-brown-640.webp 479w, ../img/gallery-small-suv-brown-1024.webp 673w" sizes="(max-width: 599px) 50vw, 33vw" />
+                <img src="../img/gallery-small-suv-brown.jpg" srcset="../img/gallery-small-suv-brown-640.jpg 479w, ../img/gallery-small-suv-brown.jpg 673w" sizes="(max-width: 599px) 50vw, 33vw"
+                     width="673" height="900" alt="Brown small SUV on the Fast FR8 flatbed under trees" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">Brown small SUV — loaded</div>
             </div>
           </div>
         </div>
 
-        <!-- ═══ SECTION 4: AIRPORT & TRANSPORT ═══ -->
+        <!-- ═══ SECTION 4: VEHICLE TRANSPORT ═══ -->
         <div class="g-section">
-          <h2>Airport &amp; <span class="sk">Transport</span></h2>
+          <h2>Vehicle <span class="sk">Transport</span></h2>
           <p class="sub">Vehicle collection and delivery to airports, auctions, garages and dealerships across the UK.</p>
-
           <div class="photo-grid">
             <div class="pc r169 span2">
-              <img src="../img/recovery-vw-airport.jpg"
-                   alt="Fast FR8 VW Polo recovery at airport multi-storey" loading="lazy" />
-              <div class="pc-cap">VW Polo — airport collection</div>
-              <div class="pc-badge">✈️ Airport</div>
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-white-hatchback-640.webp 640w, ../img/gallery-white-hatchback-1024.webp 1024w" sizes="(max-width: 599px) 100vw, 33vw" />
+                <img src="../img/gallery-white-hatchback.jpg" srcset="../img/gallery-white-hatchback-640.jpg 640w, ../img/gallery-white-hatchback.jpg 1024w" sizes="(max-width: 599px) 100vw, 33vw"
+                     width="1024" height="577" alt="White hatchback strapped onto the Fast FR8 flatbed in a car park" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">White hatchback — car park collection</div>
             </div>
             <div class="pc r43">
-              <img src="../img/recovery-vw-airport-portrait.jpg"
-                   alt="Fast FR8 flatbed VW at airport portrait" loading="lazy" />
-              <div class="pc-cap">Airport — portrait</div>
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-silver-hatchback-640.webp 640w, ../img/gallery-silver-hatchback-1024.webp 1024w" sizes="(max-width: 599px) 50vw, 33vw" />
+                <img src="../img/gallery-silver-hatchback.jpg" srcset="../img/gallery-silver-hatchback-640.jpg 640w, ../img/gallery-silver-hatchback.jpg 1024w" sizes="(max-width: 599px) 50vw, 33vw"
+                     width="1024" height="577" alt="Silver hatchback on the Fast FR8 flatbed beside a brick wall" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">Silver hatchback — loaded</div>
+            </div>
+            <div class="pc r43">
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-red-mpv-640.webp 640w, ../img/gallery-red-mpv-1024.webp 1024w" sizes="(max-width: 599px) 50vw, 33vw" />
+                <img src="../img/gallery-red-mpv.jpg" srcset="../img/gallery-red-mpv-640.jpg 640w, ../img/gallery-red-mpv.jpg 1024w" sizes="(max-width: 599px) 50vw, 33vw"
+                     width="1024" height="577" alt="Red MPV strapped onto the Fast FR8 flatbed on a residential street" loading="lazy" decoding="async" />
+              </picture>
+              <div class="pc-cap">Red MPV — residential street</div>
             </div>
           </div>
         </div>
@@ -474,11 +495,13 @@
         <div class="g-section">
           <h2>Our <span class="sk">Fleet</span></h2>
           <p class="sub">Mercedes Sprinter flatbed recovery trucks — based in Oldham, available 24/7 across Greater Manchester.</p>
-
           <div class="photo-grid">
             <div class="pc r169 span2">
-              <img src="../img/fleet-sprinter-portrait.jpg"
-                   alt="Fast FR8 Mercedes Sprinter flatbed PF20 LHH Oldham" loading="lazy" />
+              <picture style="display:contents">
+                <source type="image/webp" srcset="../img/gallery-fleet-sprinter-640.webp 640w, ../img/gallery-fleet-sprinter-1024.webp 1024w" sizes="(max-width: 599px) 100vw, 33vw" />
+                <img src="../img/gallery-fleet-sprinter.jpg" srcset="../img/gallery-fleet-sprinter-640.jpg 640w, ../img/gallery-fleet-sprinter.jpg 1024w" sizes="(max-width: 599px) 100vw, 33vw"
+                     width="1024" height="576" alt="Fast FR8 Mercedes Sprinter flatbed, plate PF20 LHH, with a black hatchback loaded" loading="lazy" decoding="async" />
+              </picture>
               <div class="pc-cap">Mercedes Sprinter flatbed — PF20 LHH, Oldham-based</div>
               <div class="pc-badge">✓ Insured</div>
             </div>
