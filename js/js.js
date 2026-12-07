@@ -2,31 +2,154 @@ document.addEventListener("DOMContentLoaded", () => {
   "use strict";
 
   // =========================
-  // NAV (mobile toggle)
+  // NAV (mobile menu + hide-on-scroll header)
   // =========================
   const nav = document.querySelector(".site-nav");
   const navBtn = document.querySelector(".site-nav__toggle");
   const navMenu = document.querySelector("#siteNavMenu");
+  const navLabel = navBtn ? navBtn.querySelector(".site-nav__label") : null;
+  const mobileMQ = window.matchMedia("(max-width: 768px)");
+  let setNavOpen = () => {};
 
   if (nav && navBtn && navMenu) {
-    const setOpen = (open) => {
+    const root = document.documentElement;
+    const isOpen = () => navMenu.classList.contains("is-open");
+
+    // Everything outside the nav is made inert while the menu is open,
+    // so taps and focus can't reach the page, sticky bar, WhatsApp button or cookie banner.
+    let inerted = [];
+    const setBackgroundInert = (on) => {
+      if (on) {
+        inerted = [...document.body.children].filter(
+          (el) => el !== nav && !el.contains(nav) && el.tagName !== "SCRIPT" && !el.inert
+        );
+        inerted.forEach((el) => { el.inert = true; });
+      } else {
+        inerted.forEach((el) => { el.inert = false; });
+        inerted = [];
+      }
+    };
+
+    const focusables = () =>
+      [...nav.querySelectorAll("a[href], button:not([disabled])")].filter(
+        (el) => el.offsetParent !== null && getComputedStyle(el).visibility !== "hidden"
+      );
+
+    setNavOpen = (open, { returnFocus = false } = {}) => {
+      if (open === isOpen()) return;
       navMenu.classList.toggle("is-open", open);
       nav.classList.toggle("is-open", open);
       navBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      if (navLabel) navLabel.textContent = open ? "Close" : "Menu";
+      root.classList.toggle("nav-open", open);
+      setBackgroundInert(open);
+      if (open) {
+        nav.classList.remove("is-hidden");
+        const first = navMenu.querySelector("a[href]");
+        if (first) setTimeout(() => first.focus({ preventScroll: true }), 30);
+      } else if (returnFocus) {
+        navBtn.focus({ preventScroll: true });
+      }
     };
 
-    navBtn.addEventListener("click", () => {
-      const isOpen = navMenu.classList.contains("is-open");
-      setOpen(!isOpen);
+    navBtn.addEventListener("click", () => setNavOpen(!isOpen()));
+
+    // Tapping a link closes the menu (same-page anchors are scrolled by the handler below)
+    navMenu.querySelectorAll("a").forEach((a) => {
+      a.addEventListener("click", () => setNavOpen(false));
     });
 
-    navMenu.querySelectorAll("a").forEach((a) => {
-      a.addEventListener("click", () => setOpen(false));
+    // Tapping outside: on the empty part of the panel, or anywhere outside the nav
+    document.addEventListener("click", (e) => {
+      if (!isOpen()) return;
+      if (e.target === navMenu || !nav.contains(e.target)) setNavOpen(false);
     });
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") setOpen(false);
+      if (!isOpen()) return;
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setNavOpen(false, { returnFocus: true });
+        return;
+      }
+      // Keep keyboard focus inside the header + open menu
+      if (e.key === "Tab") {
+        const items = focusables();
+        if (!items.length) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (!nav.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
+
+    // iOS fallback for the scroll lock: block touch scrolling outside the menu panel
+    document.addEventListener(
+      "touchmove",
+      (e) => {
+        if (isOpen() && !navMenu.contains(e.target)) e.preventDefault();
+      },
+      { passive: false }
+    );
+
+    // Leaving the phone layout (rotate / resize) or coming back via the back button: reset
+    const onMQ = () => {
+      if (!mobileMQ.matches) {
+        setNavOpen(false);
+        nav.classList.remove("is-hidden", "is-scrolled");
+      }
+    };
+    if (mobileMQ.addEventListener) mobileMQ.addEventListener("change", onMQ);
+    else if (mobileMQ.addListener) mobileMQ.addListener(onMQ);
+    window.addEventListener("pageshow", () => setNavOpen(false));
+
+    // Hide header on scroll down, show on scroll up, always show near the top.
+    // Reads the real document scroll position, which luxy keeps as the source of truth
+    // (luxy only eases the #luxy wrapper towards it), so it works with or without luxy.
+    const TOP_ZONE = 80; // px: header always visible above this
+    const DELTA = 8; // px: ignore tiny jitter
+    let lastY = Math.max(0, window.pageYOffset);
+    let ticking = false;
+
+    const updateHeader = () => {
+      ticking = false;
+      if (!mobileMQ.matches) return;
+      const y = Math.max(0, window.pageYOffset);
+      nav.classList.toggle("is-scrolled", y > 10);
+      if (isOpen()) { lastY = y; return; }
+      if (y < TOP_ZONE) {
+        nav.classList.remove("is-hidden");
+        lastY = y;
+        return;
+      }
+      const dy = y - lastY;
+      if (Math.abs(dy) < DELTA) return;
+      nav.classList.toggle("is-hidden", dy > 0);
+      lastY = y;
+    };
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(updateHeader);
+        }
+      },
+      { passive: true }
+    );
+    updateHeader();
+
+    // If keyboard focus lands in a hidden header, bring it back
+    nav.addEventListener("focusin", () => nav.classList.remove("is-hidden"));
   }
 
   // =========================
@@ -47,12 +170,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
       e.preventDefault();
 
-      // Close menu if open (mobile)
-      if (navMenu && navMenu.classList.contains("is-open")) {
-        navMenu.classList.remove("is-open");
-        if (nav) nav.classList.remove("is-open");
-        if (navBtn) navBtn.setAttribute("aria-expanded", "false");
-      }
+      // Close menu if open (mobile); also releases the scroll lock before scrolling
+      setNavOpen(false);
 
       const navH = nav ? nav.offsetHeight : 0;
       const OFFSET = navH + 40;

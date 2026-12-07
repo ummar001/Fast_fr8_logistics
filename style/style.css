@@ -1938,3 +1938,175 @@ section.home-quote { padding-top: 24px; padding-bottom: 24px; }
 @media (max-width: 768px) {
   .footer__areas-grid--grouped { grid-template-columns: repeat(2, 1fr); gap: 22px 16px; }
 }
+
+/* ===========================================================
+   MOBILE NAV (fix/mobile-nav, 2026-12)
+   Phones only. Desktop header is untouched: the Call button
+   is hidden above 768px and the toggle was already hidden.
+   JS (js/js.js) adds: .is-open, .is-scrolled, .is-hidden on
+   .site-nav and .nav-open on <html>.
+   =========================================================== */
+.site-nav__call{ display: none; }
+
+@media (max-width: 768px){
+  .site-nav--has-menu{
+    --nav-h: 64px;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    height: calc(var(--nav-h) + env(safe-area-inset-top));
+    padding: env(safe-area-inset-top) 12px 0 16px;
+    gap: 8px;
+    justify-content: flex-start;
+    z-index: 100000; /* above sticky call bar (9998), WhatsApp + cookie banner (99999) */
+    background: linear-gradient(to bottom, rgba(0,0,0,.6), rgba(0,0,0,0));
+    border-bottom: 1px solid transparent;
+    transform: translate3d(0,0,0);
+    transition: transform .32s cubic-bezier(.2,.7,.2,1), background-color .2s ease, border-color .2s ease;
+    will-change: transform;
+  }
+  .site-nav--has-menu.is-scrolled,
+  .site-nav--has-menu.is-open{
+    background: #0a0a0a;
+    border-bottom-color: #1f1f1f;
+  }
+  .site-nav--has-menu.is-hidden{ transform: translate3d(0,-100%,0); }
+
+  .site-nav--has-menu .site-nav__brand{
+    margin-right: auto;
+    min-width: 0;
+    font-size: 14px;
+    letter-spacing: .5px;
+    white-space: nowrap;
+  }
+
+  /* Call button */
+  .site-nav--has-menu .site-nav__call{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    gap: 5px;
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 999px;
+    background: #ffd54a;
+    color: #000;
+    text-decoration: none;
+    font-family: "Syne", sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .site-nav__call-icon{ flex: 0 0 auto; }
+
+  /* Hamburger / close button */
+  .site-nav--has-menu .site-nav__toggle{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    gap: 8px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 13px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #0a0a0a;
+    color: #fff;
+    font-family: "Syne", sans-serif;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .site-nav--has-menu .site-nav__toggle:focus-visible,
+  .site-nav--has-menu .site-nav__call:focus-visible,
+  .site-nav--has-menu .site-nav__menu a:focus-visible{
+    outline: 3px solid #ffd54a;
+    outline-offset: 2px;
+  }
+  .site-nav--has-menu .site-nav__burger,
+  .site-nav--has-menu .site-nav__burger::before,
+  .site-nav--has-menu .site-nav__burger::after{
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform .22s ease, top .22s ease, background-color .15s ease;
+  }
+  .site-nav--has-menu .site-nav__burger::before{ top: -6px; }
+  .site-nav--has-menu .site-nav__burger::after{ top: 6px; }
+  .site-nav--has-menu .site-nav__toggle[aria-expanded="true"] .site-nav__burger{ background: transparent; }
+  .site-nav--has-menu .site-nav__toggle[aria-expanded="true"] .site-nav__burger::before{ top: 0; transform: rotate(45deg); }
+  .site-nav--has-menu .site-nav__toggle[aria-expanded="true"] .site-nav__burger::after{ top: 0; transform: rotate(-45deg); }
+
+  /* Open menu: full panel under the header, covers the page and the bottom bars */
+  .site-nav--has-menu .site-nav__menu{
+    display: flex;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100vh - var(--nav-h) - env(safe-area-inset-top));
+    height: calc(100dvh - var(--nav-h) - env(safe-area-inset-top));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 8px 0 calc(24px + env(safe-area-inset-bottom));
+    background: #0a0a0a;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    visibility: hidden;
+    opacity: 0;
+    transform: translate3d(0,-8px,0);
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  }
+  .site-nav--has-menu .site-nav__menu.is-open{
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity .2s ease, transform .2s ease, visibility 0s;
+  }
+  .site-nav--has-menu .site-nav__menu a{
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    padding: 0 24px;
+    border-bottom: 1px solid #1a1a1a;
+    font-family: "Syne", sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: .06em;
+    color: #fff;
+    opacity: 1;
+    text-shadow: none;
+  }
+  .site-nav--has-menu .site-nav__menu a:active{ color: #ffd54a; }
+
+  /* Page doesn't scroll behind the open menu (scroll position is kept, so luxy doesn't jump) */
+  html.nav-open,
+  html.nav-open body{ overflow: hidden; }
+}
+
+/* Narrow phones (360px class): keep brand, Call and Menu on one line without clipping */
+@media (max-width: 374px){
+  .site-nav--has-menu{ gap: 6px; padding-left: 14px; padding-right: 10px; }
+  .site-nav--has-menu .site-nav__call{ padding: 0 12px; }
+  .site-nav--has-menu .site-nav__call-icon{ display: none; }
+  .site-nav--has-menu .site-nav__toggle{ padding: 0 11px; gap: 7px; }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce){
+  .site-nav--has-menu,
+  .site-nav--has-menu .site-nav__menu,
+  .site-nav--has-menu .site-nav__burger,
+  .site-nav--has-menu .site-nav__burger::before,
+  .site-nav--has-menu .site-nav__burger::after{ transition: none; }
+}
