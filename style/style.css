@@ -2377,6 +2377,21 @@ html body .svc-hero__breadcrumb, html body .svc-hero__breadcrumb span { color: r
   /* Lines with several links: enough line spacing that the enlarged tap areas don't overlap */
   html body .call-alt, html body .kw-section__links, html body .final-note, html body .svc-final-note { line-height: 2; }
 }
+/* Smaller mobile MENU/CLOSE button (was 44px tall, 12px text). Same font, colours and
+   wording; still well above the 24px minimum tap size. Desktop untouched. */
+@media (max-width: 767.98px) {
+  html body .site-nav--has-menu .site-nav__toggle {
+    min-width: 34px; min-height: 34px; padding: 0 10px; gap: 6px;
+    font-size: 11px; border-width: 1.5px;
+  }
+  html body .site-nav--has-menu .site-nav__burger,
+  html body .site-nav--has-menu .site-nav__burger::before,
+  html body .site-nav--has-menu .site-nav__burger::after { width: 14px; }
+  html body .site-nav--has-menu .site-nav__burger::before { top: -5px; }
+  html body .site-nav--has-menu .site-nav__burger::after { top: 5px; }
+  html body .site-nav--has-menu .site-nav__toggle[aria-expanded="true"] .site-nav__burger::before,
+  html body .site-nav--has-menu .site-nav__toggle[aria-expanded="true"] .site-nav__burger::after { top: 0; }
+}
 @media (max-width: 400px) {
   html body .footer__areas { padding-left: 16px; padding-right: 16px; }
 }
