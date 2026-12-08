@@ -2144,3 +2144,52 @@ section.home-quote { padding-top: 24px; padding-bottom: 24px; }
 .kw-section__links a{ color: #ffd54a; text-decoration: none; }
 /* Service-page FAQ wrapper reuses .area-faq; give it a little top space */
 .svc-faq{ margin-top: 8px; }
+
+/* ── Visual fixes (2026-12-08) ─────────────────────────────── */
+/* 1. Links: site yellow everywhere (incl. :visited) unless a component already styles them.
+      :where() keeps specificity at 0, so buttons (.btn-cta), nav, footer etc. keep their own colours. */
+:where(a), :where(a:visited) { color: #ffd54a; }
+:where(a):hover, :where(a):focus-visible { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 2. Body text: the global `* { Syne 800 }` rule was hitting inline elements inside paragraphs.
+      Inline elements in body text now inherit the paragraph font; <strong>/<b> use normal bold. Headings untouched. */
+:where(p, li, dd, dt, td, th, label, figcaption, blockquote, address,
+       .svc-lead, .lead, .svc-why-body, .why-body, .step-body, .svc-step-body, .svc-urgent-body,
+       [class*="__p"], [class*="-body"])
+  :where(strong, b, em, i, a, span, small, abbr, time, u, mark) {
+  font-family: inherit; font-weight: inherit; letter-spacing: inherit;
+}
+:where(p, li, dd, dt, td, th, label, figcaption, blockquote, address,
+       .svc-lead, .lead, .svc-why-body, .why-body, .step-body, .svc-step-body, .svc-urgent-body,
+       [class*="__p"], [class*="-body"])
+  :where(strong, b) { font-weight: 700; }
+
+/* 3. Section-divider marquee: same look as the hero strip (.header__marq), CSS-only loop.
+      Track holds two identical halves; translateX(-50%) loops seamlessly. Parent clips, so no sideways scroll. */
+.marq-divider { width: 100%; background: #171717; overflow: hidden; contain: paint; }
+.marq-divider__track {
+  display: flex; width: max-content; padding: 8px 5px;
+  animation: marq-scroll 45s linear infinite;
+  will-change: transform;
+}
+.marq-divider__txt {
+  position: relative; flex: 0 0 auto; display: inline-block;
+  padding-right: 55px; margin-right: 15px;
+  font-family: 'Syne', sans-serif; font-weight: 800; font-size: 35px; line-height: 1.2;
+  text-transform: uppercase; color: #9e9e9e; white-space: nowrap;
+}
+.marq-divider__star { position: absolute; right: 0; top: 50%; width: 40px; height: 40px; transform: translateY(-50%); }
+.marq-divider__star img { display: block; width: 100%; height: 100%; }
+@media (max-width: 768px) {
+  .marq-divider__txt { font-size: 16px; padding-right: 30px; margin-right: 10px; }
+  .marq-divider__star { width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marq-divider__track, .footer__marq-wrapp { animation: none; }
+}
+/* Footer text links: yellow like every other text link (were muted grey). Hover underlines and brightens. */
+.footer__meta a, .footer__links a, .footer__areas-list a { color: #ffd54a; }
+.footer__meta a:hover, .footer__links a:hover, .footer__areas-list a:hover,
+.footer__meta a:focus-visible, .footer__links a:focus-visible, .footer__areas-list a:focus-visible {
+  color: #ffe27a; text-decoration: underline; text-underline-offset: 3px;
+}
