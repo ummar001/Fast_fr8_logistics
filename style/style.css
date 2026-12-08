@@ -2110,3 +2110,37 @@ section.home-quote { padding-top: 24px; padding-bottom: 24px; }
   .sticky-cta .cta-icon,
   .svc-sticky-cta .cta-icon{ flex: 0 0 auto; display: block; }
 }
+
+/* ── seo/keyword-edits (2026-12-08) ── */
+/* Homepage: the big animated brand is no longer the H1; keep its old look (h1 was bold) */
+.header__titles{ display: flex; flex-direction: column; align-items: center; }
+.title--brand{ font-weight: 700; }
+/* Homepage H1 keyword line under the brand; also used under service H1s */
+.title__kicker{
+  position: relative;
+  z-index: 2;
+  display: block;
+  margin: 18px auto 0;
+  max-width: 34ch;
+  font-family: "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: .08em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #ffd54a;
+}
+.title .title__kicker{ font-size: 13px; margin-top: 14px; }
+@media (max-width: 768px){
+  .title__kicker{ font-size: 11px; margin-top: 12px; max-width: 30ch; }
+  .title .title__kicker{ font-size: 10px; }
+}
+/* Short keyword sections (homepage towing block) */
+.kw-section{ max-width: 960px; margin: 0 auto; padding: 56px 24px 8px; text-align: left; }
+.kw-section__title{ margin: 0 0 16px; font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(20px, 4.5vw, 30px); line-height: 1.2; text-transform: uppercase; color: #fff; }
+.kw-section__p{ margin: 0 0 14px; font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.7; color: #bfbfbf; }
+.kw-section__links{ margin: 0; font-family: 'Inter', sans-serif; font-size: 14px; color: #888; }
+.kw-section__links a{ color: #ffd54a; text-decoration: none; }
+/* Service-page FAQ wrapper reuses .area-faq; give it a little top space */
+.svc-faq{ margin-top: 8px; }
