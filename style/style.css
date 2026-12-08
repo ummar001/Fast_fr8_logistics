@@ -1475,7 +1475,7 @@ html { scroll-behavior: smooth; } /* makes anchor jumps smooth */  /* [web:188] 
 /* WhatsApp ghost variant – subtle green tint */
 .footer__btn--ghost {
   border-color: #1a3a28;
-  color: #4b7a5e;
+  color: #5c9474; /* was #4b7a5e (4.0:1); same green, passes AA */
 }
 
 .footer__btn--ghost:hover {
@@ -1742,7 +1742,7 @@ html { scroll-behavior: smooth; } /* makes anchor jumps smooth */  /* [web:188] 
 
 @media screen and (max-width: 768px) {
   .svc-sticky-cta { display: grid; }
-  /* #luxy is position:fixed and sets the body height, so body padding never adds scroll room.
+  /* Spacer at the end of the #luxy content wrapper (name kept from the old luxy setup).
      Reserve the bar's height inside the wrapper instead (also fixes the homepage bar). */
   body:has(> .svc-sticky-cta) #luxy::after,
   body:has(> .sticky-cta) #luxy::after { content: ''; display: block; height: 76px; }
@@ -2066,7 +2066,7 @@ section.home-quote { padding-top: 24px; padding-bottom: 24px; }
   }
   .site-nav--has-menu .site-nav__menu a:active{ color: #ffd54a; }
 
-  /* Page doesn't scroll behind the open menu (scroll position is kept, so luxy doesn't jump) */
+  /* Page doesn't scroll behind the open menu (js.js also stops Lenis while it is open) */
   html.nav-open,
   html.nav-open body{ overflow: hidden; }
 }
@@ -2238,7 +2238,7 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
     will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden;
   }
   html.nav-open body > .sticky-cta, html.nav-open body > .svc-sticky-cta { visibility: hidden; }
-  /* luxy is off on phones, so #luxy is in normal flow: its ::after spacer (76px) keeps the
+  /* #luxy is in normal flow (Lenis, native scroll): its ::after spacer (76px) keeps the
      last content clear of the bar; the homepage's old body padding would double it. */
   body.page-home { padding-bottom: 0; }
 }
@@ -2267,3 +2267,34 @@ body .final-cta p, body .final-cta .call-alt,
 body .svc-form-sub, body .form-wrap .fs,
 body .quote-builder__opt { color: #8c8c8c; }
 .footer__meta a[href^="tel:"], .footer__meta a[href^="mailto:"] { white-space: nowrap; }
+
+/* ── Lenis smooth scroll (replaces luxy, 2026-12-08). Recommended Lenis base CSS. ── */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+.lenis.lenis-smooth iframe { pointer-events: none; }
+
+/* ── Contrast pass (2026-12-08): WCAG AA (>= 4.5:1) on the dark backgrounds, same grey look ── */
+/* Homepage About: stat label colour only */
+html body .about-v2__stat-label { color: #8c8c8c; }
+/* Footer: towns, motorways line and the scrolling strip one lighter grey (links included) */
+html body .footer__areas-list li,
+html body .footer__areas-list li:hover,
+html body .footer__areas-list li a,
+html body .footer__areas-list li a:visited,
+html body .footer__areas-motorways,
+html body .footer__marq-txt { color: #8c8c8c; }
+html body .footer__areas-list li a:hover,
+html body .footer__areas-list li a:focus-visible { color: #ffd54a; }
+/* Footer town links: 24px-tall tap targets; every row gets the same rhythm so the list stays even */
+html body .footer__areas-list li { display: flex; align-items: center; min-height: 24px; line-height: 1.5; }
+html body .footer__areas-list li a { display: inline-flex; align-items: center; min-height: 24px; }
+/* Service + area pages: body copy, stat labels, notes (not the homepage) */
+html body:not(.page-home) .about__p,
+html body .lead, html body .sub, html body .proof-label, html body .fs,
+html body .svc-form-sub, html body .cg-note, html body .quote-builder__opt,
+html body .svc-section > p, html body .footer-area,
+html body .final-cta p, html body .call-alt { color: #8c8c8c; }
+html body .svc-stat-label, html body .stat-l,
+html body .svc-hero__breadcrumb, html body .svc-hero__breadcrumb span { color: rgba(255,255,255,.6); }

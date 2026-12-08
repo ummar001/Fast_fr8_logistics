@@ -11,9 +11,32 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileMQ = window.matchMedia("(max-width: 768px)");
   let setNavOpen = () => {};
 
+  // =========================
+  // SMOOTH SCROLL (Lenis, desktop + touch)
+  // Replaces luxy, which moved the whole page inside a position:fixed, translate3d wrapper:
+  // mobile browsers then dropped other fixed elements (bottom Call/WhatsApp bar) mid-scroll.
+  // Lenis animates the real document scroll position, so fixed elements behave natively.
+  // =========================
+  let lenis = null;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (window.Lenis && !reduceMotion) {
+    lenis = new window.Lenis({
+      lerp: 0.1,            // similar glide to the old luxy wrapperSpeed 0.12
+      smoothWheel: true,
+      syncTouch: true,      // smooth on phones too (owner request)
+      syncTouchLerp: 0.075,
+      touchInertiaMultiplier: 30,
+    });
+    lenis.on("scroll", () => { if (window.ScrollTrigger) window.ScrollTrigger.update(); });
+    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+    window.__lenis = lenis;
+  }
+
   if (nav && navBtn && navMenu) {
     const root = document.documentElement;
     const isOpen = () => navMenu.classList.contains("is-open");
+    navMenu.setAttribute("data-lenis-prevent", ""); // menu panel keeps its own native scrolling
 
     // Everything outside the nav is made inert while the menu is open,
     // so taps and focus can't reach the page, sticky bar, WhatsApp button or cookie banner.
@@ -43,6 +66,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (navLabel) navLabel.textContent = open ? "Close" : "Menu";
       root.classList.toggle("nav-open", open);
       setBackgroundInert(open);
+      if (lenis) { if (open) lenis.stop(); else lenis.start(); }
       if (open) {
         nav.classList.remove("is-hidden");
         const first = navMenu.querySelector("a[href]");
@@ -112,8 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("pageshow", () => setNavOpen(false));
 
     // Hide header on scroll down, show on scroll up, always show near the top.
-    // Reads the real document scroll position, which luxy keeps as the source of truth
-    // (luxy only eases the #luxy wrapper towards it), so it works with or without luxy.
+    // Reads the real document scroll position (Lenis animates it directly).
     const TOP_ZONE = 80; // px: header always visible above this
     const DELTA = 8; // px: ignore tiny jitter
     let lastY = Math.max(0, window.pageYOffset);
@@ -177,7 +200,8 @@ document.addEventListener("DOMContentLoaded", () => {
       const OFFSET = navH + 40;
 
       const y = target.getBoundingClientRect().top + window.pageYOffset - OFFSET;
-      window.scrollTo({ top: y, behavior: "smooth" });
+      if (lenis) lenis.scrollTo(y);
+      else window.scrollTo({ top: y, behavior: "smooth" });
     },
     { passive: false }
   );
@@ -195,42 +219,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const exists = (sel) => document.querySelector(sel);
 
-  // =========================
-  // LUXY + SCROLLTRIGGER (optional)
-  // =========================
-  const luxyRoot = document.querySelector("#luxy");
-  // Smooth-scroll (luxy) is desktop-only. On phones/touch it wraps the whole page in a
-  // position:fixed layer moved by translate3d every frame; mobile browsers (iOS Safari in
-  // particular) then drop or under-paint other fixed elements such as the bottom Call/WhatsApp
-  // bar mid-scroll. Native touch scrolling is already smooth, so phones use it instead.
-  const touchOrPhone = window.matchMedia("(max-width: 768px), (hover: none) and (pointer: coarse)").matches;
-  const hasLuxy = !touchOrPhone && !!luxyRoot && window.luxy && typeof window.luxy.init === "function";
-
-  if (hasLuxy) {
-    window.luxy.init({ wrapperSpeed: 0.12, targetSpeed: 0.03, targetPercentage: 0.12 });
-
-    ScrollTrigger.scrollerProxy(luxyRoot, {
-      scrollTop(value) {
-        if (arguments.length) document.documentElement.scrollTop = value;
-        return document.documentElement.scrollTop;
-      },
-      getBoundingClientRect() {
-        return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
-      },
-      pinType: getComputedStyle(luxyRoot).transform !== "none" ? "transform" : "fixed",
-    });
-
-    if (typeof window.luxy.animate === "function") {
-      const orig = window.luxy.animate.bind(window.luxy);
-      window.luxy.animate = function () {
-        orig();
-        ScrollTrigger.update();
-      };
-    }
-
-    window.addEventListener("resize", () => ScrollTrigger.refresh());
-    ScrollTrigger.refresh();
-  }
+  // Smooth scroll is Lenis (set up near the top of this file). It keeps native document
+  // scrolling, so ScrollTrigger needs no scroller proxy; Lenis calls ScrollTrigger.update().
+  window.addEventListener("resize", () => ScrollTrigger.refresh());
+  ScrollTrigger.refresh();
 
   // =========================
   // CTA active state
