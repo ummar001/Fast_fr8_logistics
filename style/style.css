@@ -2188,7 +2188,7 @@ section.home-quote { padding-top: 24px; padding-bottom: 24px; }
   .marq-divider__track, .footer__marq-wrapp { animation: none; }
 }
 /* Footer text links: yellow like every other text link (were muted grey). Hover underlines and brightens. */
-.footer__meta a, .footer__links a, .footer__areas-list a { color: #ffd54a; }
+.footer__meta a, .footer__links a { color: #ffd54a; }
 .footer__meta a:hover, .footer__links a:hover, .footer__areas-list a:hover,
 .footer__meta a:focus-visible, .footer__links a:focus-visible, .footer__areas-list a:focus-visible {
   color: #ffe27a; text-decoration: underline; text-underline-offset: 3px;
@@ -2204,9 +2204,23 @@ section.home-quote { padding-top: 24px; padding-bottom: 24px; }
   .trust-badge { letter-spacing: 0.06em; }
 }
 
-/* Footer "Areas we cover": every unlinked town the same grey; linked towns yellow (incl. :visited).
+/* Footer "Areas we cover": every town the same grey, linked or not (incl. :visited); links show yellow + underline on hover/focus only.
    iOS can auto-link place names (blue-grey); neutralise that too. Hover only highlights real links. */
 .footer__areas-list li, .footer__areas-list li:hover { color: #4b4b4b; }
-.footer__areas-list li a, .footer__areas-list li a:visited { color: #ffd54a; }
-.footer__areas-list li a:hover, .footer__areas-list li a:focus-visible { color: #ffe27a; }
+.footer__areas-list li a, .footer__areas-list li a:visited { color: #4b4b4b; text-decoration: none; }
+.footer__areas-list li a:hover, .footer__areas-list li a:focus-visible { color: #ffd54a; text-decoration: underline; text-underline-offset: 2px; }
 a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font: inherit !important; }
+
+/* Mobile hero buttons (Call / WhatsApp): equal width, text never touches the border (2026-12-08). */
+@media (max-width: 600px) {
+  .page-home .header__cta { width: min(360px, calc(100vw - 32px)); }
+  .header__cta .btn-cta {
+    flex: 1 1 0; min-width: 0;
+    padding: 12px 16px;
+    letter-spacing: .05em;
+    white-space: nowrap; text-align: center;
+  }
+}
+@media (max-width: 380px) {
+  .header__cta .btn-cta { font-size: 12px; letter-spacing: .03em; padding: 12px 12px; }
+}
