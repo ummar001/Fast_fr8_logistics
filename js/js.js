@@ -135,28 +135,16 @@ document.addEventListener("DOMContentLoaded", () => {
     else if (mobileMQ.addListener) mobileMQ.addListener(onMQ);
     window.addEventListener("pageshow", () => setNavOpen(false));
 
-    // Hide header on scroll down, show on scroll up, always show near the top.
-    // Reads the real document scroll position (Lenis animates it directly).
-    const TOP_ZONE = 80; // px: header always visible above this
-    const DELTA = 8; // px: ignore tiny jitter
-    let lastY = Math.max(0, window.pageYOffset);
+    // Mobile header is always visible (owner decision 2026-12-08: no hide-on-scroll).
+    // Only the "is-scrolled" state is tracked (kept for styling hooks); the bar itself is
+    // solid black at all times via CSS.
     let ticking = false;
 
     const updateHeader = () => {
       ticking = false;
       if (!mobileMQ.matches) return;
-      const y = Math.max(0, window.pageYOffset);
-      nav.classList.toggle("is-scrolled", y > 10);
-      if (isOpen()) { lastY = y; return; }
-      if (y < TOP_ZONE) {
-        nav.classList.remove("is-hidden");
-        lastY = y;
-        return;
-      }
-      const dy = y - lastY;
-      if (Math.abs(dy) < DELTA) return;
-      nav.classList.toggle("is-hidden", dy > 0);
-      lastY = y;
+      nav.classList.remove("is-hidden");
+      nav.classList.toggle("is-scrolled", Math.max(0, window.pageYOffset) > 10);
     };
 
     window.addEventListener(

@@ -2298,3 +2298,20 @@ html body .svc-section > p, html body .footer-area,
 html body .final-cta p, html body .call-alt { color: #8c8c8c; }
 html body .svc-stat-label, html body .stat-l,
 html body .svc-hero__breadcrumb, html body .svc-hero__breadcrumb span { color: rgba(255,255,255,.6); }
+
+/* ── Mobile header always visible + cookie banner above the bottom bar (2026-12-08) ── */
+@media (max-width: 768px) {
+  /* Solid black bar fixed at the top at all times; never slides away */
+  .site-nav--has-menu,
+  .site-nav--has-menu.is-hidden {
+    transform: none;
+    background: #0a0a0a;
+    border-bottom-color: #1f1f1f;
+  }
+  /* The cookie banner (homepage, fixed bottom:0, z 99999) covered the Call/WhatsApp bar until
+     accepted. On phones it now sits directly above the bar, so the bar is always visible. */
+  body:has(> .sticky-cta) #cookie-banner,
+  body:has(> .svc-sticky-cta) #cookie-banner {
+    bottom: calc(69px + env(safe-area-inset-bottom)) !important;
+  }
+}
