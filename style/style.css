@@ -2315,3 +2315,68 @@ html body .svc-hero__breadcrumb, html body .svc-hero__breadcrumb span { color: r
     bottom: calc(69px + env(safe-area-inset-bottom)) !important;
   }
 }
+
+/* ===========================================================
+   fix/mobile-audit (2026-12-08) — phones only (< 768px). Desktop untouched.
+   Headings with a long single word scale down just enough for that word to fit:
+   font-size = min(original, (100vw - side gutters) / (longest word width ÷ font size)).
+   =========================================================== */
+@media (max-width: 767.98px) {
+  /* Section titles: "NON-RUNNER", "TRANSPORTS" fit at 320px; Saddleworth's long word gets its own ratio */
+  html body .section-title { font-size: min(26px, calc((100vw - 40px) / 12.4)); }
+  html body .section-title--long { font-size: min(26px, calc((100vw - 40px) / 14.2)); }
+
+  /* Service pages: card headings ("PROFESSIONAL"), call-to-action headings ("STRANDED?") */
+  html body .svc-section h2 { font-size: min(22px, calc((100vw - 88px) / 13.8)); }
+  html body .svc-cta-heading,
+  html body .svc-final-cta-heading { font-size: min(20px, calc((100vw - 138px) / 10)); }
+  html body .final-cta h3 { font-size: min(20px, calc((100vw - 122px) / 10.9)); }
+  html body .quote-title { font-size: min(28px, calc((100vw - 74px) / 11.1)); }
+  html body h1.svc-hero__title { font-size: min(44.8px, calc((100vw - 48px) / 8.6)); }
+  html body .courier-cta__title--long { font-size: min(20px, calc((100vw - 92px) / 15.1)); }
+
+  /* Numbered steps ("01"): the number column was squeezed narrower than its digits */
+  html body .svc-step-num { flex: 0 0 auto; min-width: 32px; }
+
+  /* Vehicle transport stats row: three equal columns that can shrink; numbers scale */
+  html body .stats-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  html body .stats-row .stat { padding-left: 6px; padding-right: 6px; }
+  html body .stats-row .stat-n { font-size: min(28px, calc(((100vw - 40px) / 3 - 12px) / 4.16)); }
+  html body .stats-row .stat-l { letter-spacing: 0.04em; overflow-wrap: anywhere; }
+
+  /* Courier hero: "CALL 07564 029283" is too long to sit beside WhatsApp, so the two
+     buttons stack full width (other heroes keep their side-by-side pair) */
+  html body .header__cta--stack { flex-direction: column; align-items: stretch; }
+  html body .header__cta--stack .btn-cta { flex: 0 0 auto; width: 100%; }
+
+  /* Homepage footer "Areas we cover": group labels ("SADDLEWORTH", "MANCHESTER") forced the
+     right column past the screen edge at 320–360px */
+  html body .footer__areas-grid--grouped { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px; }
+  html body .footer__areas-group { font-size: min(12px, calc((100vw - 44px) / 28.5)); letter-spacing: 0.02em; overflow-wrap: anywhere; }
+  html body .footer__areas-list li { overflow-wrap: anywhere; }
+
+  /* Legal pages: big headings and long legal words */
+  html body .legal-content h1 { font-size: min(48px, calc((100vw - 48px) / 7.75)); }
+  html body .legal-content h2 { font-size: min(28px, calc((100vw - 48px) / 13.15)); }
+  html body .legal-content p,
+  html body .legal-content li { overflow-wrap: break-word; hyphens: auto; }
+
+  /* Tap targets ≥ 24px. Vertical padding on inline links grows the tap area without moving text. */
+  html body .site-nav__brand { display: inline-flex; align-items: center; min-height: 32px; }
+  html body .footer__links a,
+  html body .footer__meta a[href*="legal/"],
+  html body a.g-reviews,
+  html body .kw-section__links a,
+  html body .about__p > a,
+  html body .final-note a,
+  html body .svc-final-note a,
+  html body .call-alt a,
+  html body .back-nav a { padding-top: 5px; padding-bottom: 5px; }
+  html body .footer__links a, html body .footer__meta a[href*="legal/"] { padding-left: 3px; padding-right: 3px; }
+  html body .about__p > a { padding-top: 3px; padding-bottom: 3px; }
+  /* Lines with several links: enough line spacing that the enlarged tap areas don't overlap */
+  html body .call-alt, html body .kw-section__links, html body .final-note, html body .svc-final-note { line-height: 2; }
+}
+@media (max-width: 400px) {
+  html body .footer__areas { padding-left: 16px; padding-right: 16px; }
+}

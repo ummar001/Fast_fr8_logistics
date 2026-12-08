@@ -272,7 +272,9 @@ document.addEventListener("DOMContentLoaded", () => {
     if (exists(".title_paralax")) {
       gsap.to(".title_paralax", { yPercent: -150, scrollTrigger: { trigger: ".header", start: "top top", scrub: 1.9 } });
     }
-    if (exists(".header .stroke")) {
+    // Outlined hero word slides right on scroll. Desktop only: on phones (< 768px) the
+    // slide pushed words like "MANCHESTER" past the screen edge.
+    if (exists(".header .stroke") && !window.matchMedia("(max-width: 767.98px)").matches) {
       gsap.to(".header .stroke", { xPercent: 50, scrollTrigger: { trigger: ".header", start: "top top", scrub: 1.9 } });
     }
     if (exists(".header__img")) {
