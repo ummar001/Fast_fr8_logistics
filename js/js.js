@@ -199,7 +199,12 @@ document.addEventListener("DOMContentLoaded", () => {
   // LUXY + SCROLLTRIGGER (optional)
   // =========================
   const luxyRoot = document.querySelector("#luxy");
-  const hasLuxy = !!luxyRoot && window.luxy && typeof window.luxy.init === "function";
+  // Smooth-scroll (luxy) is desktop-only. On phones/touch it wraps the whole page in a
+  // position:fixed layer moved by translate3d every frame; mobile browsers (iOS Safari in
+  // particular) then drop or under-paint other fixed elements such as the bottom Call/WhatsApp
+  // bar mid-scroll. Native touch scrolling is already smooth, so phones use it instead.
+  const touchOrPhone = window.matchMedia("(max-width: 768px), (hover: none) and (pointer: coarse)").matches;
+  const hasLuxy = !touchOrPhone && !!luxyRoot && window.luxy && typeof window.luxy.init === "function";
 
   if (hasLuxy) {
     window.luxy.init({ wrapperSpeed: 0.12, targetSpeed: 0.03, targetPercentage: 0.12 });

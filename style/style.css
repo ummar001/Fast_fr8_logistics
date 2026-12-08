@@ -2224,3 +2224,46 @@ a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !im
 @media (max-width: 380px) {
   .header__cta .btn-cta { font-size: 12px; letter-spacing: .03em; padding: 12px 12px; }
 }
+
+/* ===========================================================
+   fix/sticky-bar (2026-12-08)
+   =========================================================== */
+/* Bottom Call/WhatsApp bar: always on screen on mobile. Own compositing layer and a z-index
+   above all page content (below cookie banner 99999 and the open menu 100000).
+   Hidden only while the mobile menu is open. */
+@media (max-width: 768px) {
+  body > .sticky-cta, body > .svc-sticky-cta {
+    z-index: 99990;
+    -webkit-transform: translate3d(0,0,0); transform: translate3d(0,0,0);
+    will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden;
+  }
+  html.nav-open body > .sticky-cta, html.nav-open body > .svc-sticky-cta { visibility: hidden; }
+  /* luxy is off on phones, so #luxy is in normal flow: its ::after spacer (76px) keeps the
+     last content clear of the bar; the homepage's old body padding would double it. */
+  body.page-home { padding-bottom: 0; }
+}
+
+/* Footer: Call / WhatsApp buttons with proper icons (same SVGs as the bottom bar) */
+.footer__btn { gap: 8px; }
+.footer__btn .cta-icon { flex: 0 0 auto; display: block; width: 15px; height: 15px; }
+
+/* Footer copyright / contact block: body font, normal size */
+.footer__meta, .footer__meta p, .footer__meta a, .footer__meta span {
+  font-family: 'Inter', sans-serif; font-weight: 400; letter-spacing: 0; text-transform: none;
+}
+.footer__meta p { font-size: 13px; line-height: 1.7; margin: 0 0 6px; }
+.footer__meta .footer__links, .footer__meta .footer__links a { font-size: 12px; }
+
+/* "CONTACT US" heading: keep inside the screen on small phones */
+@media (max-width: 400px) {
+  .footer__div { font-size: 18px; letter-spacing: 2px; padding-left: 12px; padding-right: 12px; overflow: hidden; }
+}
+
+/* Card body text: lift low-contrast greys to pass WCAG AA (>= 4.5:1 on #111), same grey look.
+   Homepage About section deliberately untouched. */
+body .benefits-v2__card p,
+body .svc-why-body, body .svc-step-body, body .why-body, body .step-body,
+body .final-cta p, body .final-cta .call-alt,
+body .svc-form-sub, body .form-wrap .fs,
+body .quote-builder__opt { color: #8c8c8c; }
+.footer__meta a[href^="tel:"], .footer__meta a[href^="mailto:"] { white-space: nowrap; }
