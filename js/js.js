@@ -33,6 +33,27 @@ document.addEventListener("DOMContentLoaded", () => {
     window.__lenis = lenis;
   }
 
+  // =========================
+  // STICKY CALL / WHATSAPP BAR (phones): hidden on the landing view, shown once the visitor
+  // scrolls past CTA_SHOW_AT (60% of the screen height, roughly where the hero buttons leave view).
+  // Lenis moves the real document scroll, so window scroll events and scrollY stay accurate.
+  // =========================
+  const ctaBar = document.querySelector("body > .sticky-cta, body > .svc-sticky-cta");
+  if (ctaBar) {
+    const root = document.documentElement;
+    const CTA_SHOW_AT = () => Math.round(window.innerHeight * 0.6);
+    let ctaTick = false;
+    const updateCta = () => {
+      ctaTick = false;
+      root.classList.toggle("cta-visible", window.scrollY > CTA_SHOW_AT());
+    };
+    const queueCta = () => { if (!ctaTick) { ctaTick = true; requestAnimationFrame(updateCta); } };
+    window.addEventListener("scroll", queueCta, { passive: true });
+    window.addEventListener("resize", queueCta, { passive: true });
+    if (lenis) lenis.on("scroll", queueCta);
+    updateCta();
+  }
+
   if (nav && navBtn && navMenu) {
     const root = document.documentElement;
     const isOpen = () => navMenu.classList.contains("is-open");
