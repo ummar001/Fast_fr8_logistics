@@ -2395,3 +2395,27 @@ html body .svc-hero__breadcrumb, html body .svc-hero__breadcrumb span { color: r
 @media (max-width: 400px) {
   html body .footer__areas { padding-left: 16px; padding-right: 16px; }
 }
+
+/* ===========================================================
+   feat/keyword-pages-dec (2026-12-09): sticky Call/WhatsApp bar hidden on the landing view.
+   Phones only. js/js.js adds html.cta-visible once the visitor scrolls past 60% of the screen
+   height; the bar slides up from the bottom. Desktop never shows the bar, so it is unchanged.
+   =========================================================== */
+@media (max-width: 768px) {
+  html:not(.cta-visible) body > .sticky-cta,
+  html:not(.cta-visible) body > .svc-sticky-cta {
+    -webkit-transform: translate3d(0,110%,0); transform: translate3d(0,110%,0);
+    visibility: hidden;
+  }
+  body > .sticky-cta, body > .svc-sticky-cta {
+    transition: transform .28s ease, visibility 0s linear .28s;
+  }
+  html.cta-visible body > .sticky-cta, html.cta-visible body > .svc-sticky-cta {
+    transition: transform .28s ease, visibility 0s;
+  }
+  /* While the bar is hidden the cookie banner sits at the bottom edge instead of above the bar. */
+  html:not(.cta-visible) body:has(> .sticky-cta) #cookie-banner,
+  html:not(.cta-visible) body:has(> .svc-sticky-cta) #cookie-banner {
+    bottom: env(safe-area-inset-bottom) !important;
+  }
+}
